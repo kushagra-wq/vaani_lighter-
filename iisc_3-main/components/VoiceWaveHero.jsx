@@ -85,12 +85,12 @@ export function VoiceWaveHero() {
     ctx.scale(2, 2);
 
     let t = 0;
-    const waves = [
-      { amp: 45, freq: 0.003, speed: 1.0, color: 'rgba(255, 153, 51, 0.4)' }, // Saffron
-      { amp: 35, freq: 0.005, speed: 1.4, color: 'rgba(255, 255, 255, 0.3)' }, // White
-      { amp: 55, freq: 0.002, speed: 0.7, color: 'rgba(19, 136, 8, 0.3)' },   // Green
-      { amp: 22, freq: 0.007, speed: 1.8, color: 'rgba(255, 255, 255, 0.4)' }, // White accent
-    ];
+      const waves = [
+        { amp: 45, freq: 0.003, speed: 1.0, color: 'rgba(230, 126, 34, 0.2)' }, // Saffron
+        { amp: 35, freq: 0.005, speed: 1.4, color: 'rgba(37, 99, 235, 0.15)' }, // Blue
+        { amp: 55, freq: 0.002, speed: 0.7, color: 'rgba(39, 174, 96, 0.15)' },  // Green
+        { amp: 22, freq: 0.007, speed: 1.8, color: 'rgba(37, 99, 235, 0.1)' },  // Blue accent
+      ];
 
     const animate = () => {
       if (prefersReducedMotion.current) return;
@@ -152,7 +152,7 @@ export function VoiceWaveHero() {
   const countUps = [countUp0, countUp1, countUp2, countUp3];
 
   return (
-    <div className="relative w-full h-[450px] flex flex-col items-center justify-center overflow-hidden rounded-2xl bg-black/40 border border-white/5">
+    <div className="relative w-full h-[450px] flex flex-col items-center justify-center overflow-hidden rounded-[32px] bg-white border border-[#E6EEF8] shadow-inner">
       <canvas
         ref={canvasRef}
         className="absolute inset-0 w-full h-full"
@@ -161,7 +161,7 @@ export function VoiceWaveHero() {
 
       <div className="relative z-10 flex flex-col items-center text-center space-y-8">
         {/* Language Carousel */}
-        <div className="h-18 overflow-hidden relative">
+        <div className="h-20 overflow-hidden relative w-full flex items-center justify-center">
           <div
             key={currentLangIndex}
             className="absolute inset-0 flex flex-col items-center justify-center animate-slide-up"
@@ -169,11 +169,11 @@ export function VoiceWaveHero() {
               animation: prefersReducedMotion.current ? 'none' : 'slideUp 0.7s cubic-bezier(0.16,1,0.3,1)',
             }}
           >
-            <div className="text-2xl md:text-3xl lg:text-4xl font-semibold text-[rgba(61,90,128,0.5)] mb-2" style={{ fontFamily: 'Noto Sans' }}>
+            <div className="text-3xl md:text-5xl font-bold text-[#0B1F3A] mb-3" style={{ fontFamily: 'Noto Sans' }}>
               {currentLang.name}
             </div>
-            <div className="text-sm uppercase tracking-widest text-[rgba(61,90,128,0.5)]">
-              {currentLang.english} · {currentLang.hours} hrs
+            <div className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#2563EB] bg-[#2563EB]/5 px-4 py-1 rounded-full border border-[#2563EB]/10">
+              {currentLang.english} · {currentLang.hours} HRS
             </div>
           </div>
         </div>
@@ -183,24 +183,24 @@ export function VoiceWaveHero() {
           {Array.from({ length: 24 }).map((_, i) => (
             <div
               key={i}
-              className="w-1 bg-[#FF9933] rounded-sm animate-wave-bar"
+              className="w-1.5 rounded-full animate-wave-bar"
               style={{
                 animationDuration: `${barDurations[i] || 1}s`,
                 animationDelay: `${i * 0.05}s`,
                 minHeight: '6px',
                 maxHeight: '32px',
-                background: i % 3 === 0 ? '#FF9933' : i % 3 === 1 ? '#FFFFFF' : '#138808'
+                background: i % 3 === 0 ? '#E67E22' : i % 3 === 1 ? '#2563EB' : '#27AE60'
               }}
             />
           ))}
         </div>
 
         {/* Region and Sample */}
-        <div className="space-y-3">
-          <div className="text-sm uppercase tracking-[4px] font-bold text-[#8AB4F8]">
+        <div className="space-y-4 px-6">
+          <div className="text-[10px] uppercase tracking-[0.3em] font-black text-[#0B1F3A]/40">
             {currentLang.region}
           </div>
-          <div className="text-lg italic text-white/70 max-w-lg leading-relaxed px-4" style={{ fontFamily: 'Noto Sans' }}>
+          <div className="text-xl md:text-2xl italic text-[#334155] max-w-lg leading-relaxed font-medium" style={{ fontFamily: 'Noto Sans' }}>
             "{currentLang.sample}"
           </div>
         </div>

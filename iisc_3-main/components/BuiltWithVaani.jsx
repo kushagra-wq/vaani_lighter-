@@ -62,10 +62,10 @@ export function BuiltWithVaani() {
           <span className="inline-flex items-center gap-2 font-mono text-sm tracking-widest uppercase text-[#4285F4] mb-4">
             Real World Impact
           </span>
-          <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight leading-tight">
+          <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-[#0F172A] tracking-tight leading-tight">
             Built With Vaani
           </h2>
-          <p className="mt-4 text-white/60 max-w-lg mx-auto text-base">
+          <p className="mt-4 text-[#64748B] max-w-lg mx-auto text-base">
             Companies building the future of Indian language AI on Vaani's open dataset.
           </p>
         </div>
@@ -79,7 +79,7 @@ export function BuiltWithVaani() {
                 transform: cardsInView ? 'translateY(0) scale(1)' : 'translateY(48px) scale(0.96)',
                 transition: `opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1) ${i * 180}ms, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) ${i * 180}ms`,
               }}
-              className="glass rounded-2xl p-7 flex flex-col gap-5 hover:bg-white/[0.08] transition-colors duration-300 min-h-[340px]"
+              className="glass rounded-2xl p-7 flex flex-col gap-5 hover:bg-[#F8FAFC] transition-colors duration-300 min-h-[340px]"
             >
               <div className="h-10 flex items-center justify-center">
                 <Image
@@ -91,10 +91,10 @@ export function BuiltWithVaani() {
                 />
               </div>
               <div className="flex-1 flex flex-col">
-                <p className="text-white/70 text-sm leading-relaxed italic flex-1 mb-4">"{c.quote}"</p>
+                <p className="text-[#334155] text-sm leading-relaxed italic flex-1 mb-4">"{c.quote}"</p>
                 <div className="mb-4">
-                  <p className="text-white font-semibold text-sm">{c.author}</p>
-                  <p className="text-white/50 text-xs">{c.title}</p>
+                  <p className="text-[#0F172A] font-semibold text-sm">{c.author}</p>
+                  <p className="text-[#64748B] text-xs">{c.title}</p>
                 </div>
                 <div className="mt-auto flex items-center gap-2 bg-[#4285F4]/10 rounded-full px-4 py-2 w-fit">
                   <span className="w-2 h-2 rounded-full bg-[#4285F4] flex-shrink-0" />
@@ -102,7 +102,7 @@ export function BuiltWithVaani() {
                 </div>
               </div>
 
-              <Link href={c.href} className="text-sm font-semibold text-[#4285F4] hover:text-white transition-colors mt-6">
+              <Link href={c.href} className="text-sm font-semibold text-[#4285F4] hover:text-[#0F172A] transition-colors mt-6">
                 Read Case Study →
               </Link>
             </div>

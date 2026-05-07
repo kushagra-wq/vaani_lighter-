@@ -40,16 +40,16 @@ function FaqItem({ faq, index, inView }) {
         className="w-full flex items-start justify-between gap-4 py-5 text-left group"
         aria-expanded={open}
       >
-        <span className={`text-base font-semibold transition-colors leading-snug ${open ? 'text-[#4285F4]' : 'text-white/70 group-hover:text-white'}`}>
+        <span className={`text-base font-semibold transition-colors leading-snug ${open ? 'text-[#4285F4]' : 'text-[#64748B] group-hover:text-[#0F172A]'}`}>
           {faq.question}
         </span>
         <span
-          className={`flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center transition-all duration-200 mt-0.5 ${open ? 'bg-[rgba(66, 133, 244,0.1)] border-[#4285F4]/30' : 'border-[rgba(255,255,255,0.1)] group-hover:border-[rgba(255,255,255,0.2)]'}`}
+          className={`flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center transition-all duration-200 mt-0.5 ${open ? 'bg-[rgba(66, 133, 244,0.1)] border-[#4285F4]/30' : 'border-[rgba(15,23,42,0.1)] group-hover:border-[rgba(15,23,42,0.2)]'}`}
           style={{ border: '1px solid' }}
           aria-hidden="true"
         >
           <svg
-            className={`w-3.5 h-3.5 transition-all duration-300 ${open ? 'text-[#4285F4]' : 'text-white/40 group-hover:text-white/70'}`}
+            className={`w-3.5 h-3.5 transition-all duration-300 ${open ? 'text-[#4285F4]' : 'text-[#64748B] group-hover:text-[#0F172A]'}`}
             style={{ transform: open ? 'rotate(45deg)' : 'rotate(0deg)' }}
             fill="none"
             stroke="currentColor"
@@ -69,12 +69,12 @@ function FaqItem({ faq, index, inView }) {
           transition: 'max-height 0.4s ease, opacity 0.3s ease',
         }}
       >
-        <p className="pb-5 text-white/70 leading-relaxed text-sm pr-10">
+        <p className="pb-5 text-[#334155] leading-relaxed text-sm pr-10">
           {faq.answer}
         </p>
       </div>
 
-      <div className="h-px bg-[rgba(255,255,255,0.06)]" />
+      <div className="h-px bg-[rgba(15,23,42,0.06)]" />
     </div>
   );
 }
@@ -101,11 +101,11 @@ export function Faqs() {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
             <h2
               id="faq-title"
-              className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight leading-tight"
+              className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-[#0F172A] tracking-tight leading-tight"
             >
               Frequently Asked<br />Questions
             </h2>
-            <p className="text-white/70 max-w-xs text-sm leading-relaxed sm:text-right">
+            <p className="text-[#64748B] max-w-xs text-sm leading-relaxed sm:text-right">
               Can't find what you're looking for?{' '}
               <a href="mailto:vaanicontact@gmail.com" className="text-[#4285F4] font-semibold hover:underline">
                 Email us
@@ -116,7 +116,7 @@ export function Faqs() {
         </div>
 
         <div ref={listRef} className="max-w-3xl">
-          <div className="border-t border-[rgba(255,255,255,0.06)]">
+          <div className="border-t border-[rgba(15,23,42,0.06)]">
             {faqs.map((faq, i) => (
               <FaqItem key={i} faq={faq} index={i} inView={listInView} />
             ))}

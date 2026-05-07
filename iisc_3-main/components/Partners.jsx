@@ -11,15 +11,12 @@ import NewronLogo from '../assets/newron-logo2x.png';
 import ConvozenLogo from '../assets/ConvozenLogo.png';
 import MWireLogo from '../assets/MWireLogo.png';
 
-// Keep the marquee focused on the primary partner brands larger and high-fidelity.
 const partners = [
   { src: Logo4, alt: "Google Cloud", width: 160 },
   { src: Logo2, alt: "Megdap", width: 160 },
   { src: Logo3, alt: "Karya", width: 160 },
   { src: Logo1, alt: "Shaip", width: 160 },
   { src: Logo7, alt: "GTS", width: 160 },
-  { src: ConvozenLogo, alt: "Convozen", width: 160 },
-  { src: MWireLogo, alt: "MWire", width: 160 },
 ];
 
 export function Partners() {
@@ -39,58 +36,42 @@ export function Partners() {
           className="text-center mb-14"
         >
           <span className="inline-flex items-center gap-2 font-mono text-sm tracking-widest uppercase text-[#4285F4] mb-4">
-            Partners
+            Our Ecosystem
           </span>
-          <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight leading-tight">
-            Built Together
+          <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-[#0F172A] tracking-tight leading-tight mb-4">
+            Our Partners
           </h2>
+          <p className="text-[#64748B] text-lg max-w-2xl mx-auto">
+            Collaboration across industries to build the future of voice AI in India.
+          </p>
         </div>
 
         <div
           ref={logosRef}
-          className="relative overflow-hidden py-8"
+          className="relative py-8"
           style={{
             opacity: logosInView ? 1 : 0,
             transition: 'opacity 0.8s ease 0.2s',
           }}
         >
-          <div className="marquee flex gap-12 sm:gap-16 items-center">
-            {[...partners, ...partners].map((p, i) => (
+          <div className="flex flex-nowrap justify-start sm:justify-between gap-8 md:gap-12 lg:gap-16 items-center max-w-6xl mx-auto w-full overflow-x-auto pb-4 no-scrollbar">
+            {partners.map((p, i) => (
               <div
-                key={`${p.alt}-${i}`}
-                className="flex items-center justify-center opacity-40 hover:opacity-100 brightness-0 invert hover:brightness-100 hover:invert-0 transition-all duration-500"
+                key={p.alt}
+                className="flex-shrink-0 flex items-center justify-center grayscale opacity-80 hover:grayscale-0 hover:opacity-100 transition-all duration-500 hover:scale-105"
               >
                 <Image
                   src={p.src}
                   alt={p.alt}
                   width={p.width}
                   height={80}
-                  className="object-contain h-16 w-auto"
+                  className="object-contain h-12 sm:h-16 w-auto"
                 />
               </div>
             ))}
           </div>
         </div>
       </Container>
-
-      <style jsx>{`
-        .marquee {
-          animation: marquee 25s linear infinite;
-        }
-
-        .marquee:hover {
-          animation-play-state: paused;
-        }
-
-        @keyframes marquee {
-          0% {
-            transform: translateX(0);
-          }
-          100% {
-            transform: translateX(-50%);
-          }
-        }
-      `}</style>
     </section>
   );
 }

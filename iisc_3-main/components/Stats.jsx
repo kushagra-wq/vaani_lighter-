@@ -112,43 +112,45 @@ function useCountUp(target, duration = 2500, inView = false, delay = 0) {
 }
 
 
-/* ─── Tier 1: Hero Stats ─── */
-function HeroStatCard({ number, label, inView, delay }) {
-  const countUp = useCountUp(number, 2500, inView, delay);
+/* ─── Unified Stat Card ─── */
+function StatCard({ number, label, inView, delay }) {
   const hasPlus = String(number).includes('+');
+  const numberText = String(number).replace('+', '');
 
   return (
     <div
-      className="relative rounded-2xl p-6"
+      className="group rounded-2xl p-6 transition-all duration-300 hover:scale-[1.02]"
       style={{
-        background: '#0A0A0A',
-        border: '1px solid rgba(255, 255, 255, 0.08)',
-        boxShadow: '0 4px 20px rgba(0, 0, 0, 0.5)',
+        background: '#FFFFFF',
+        border: '1px solid rgba(15, 23, 42, 0.08)',
+        boxShadow: '0 4px 20px rgba(0, 0, 0, 0.05)',
         opacity: inView ? 1 : 0,
-        transform: inView ? 'translateY(0)' : 'translateY(10px)',
-        transition: `opacity 0.8s ease ${delay}ms, transform 0.8s ease ${delay}ms`,
+        transform: inView ? 'translateY(0)' : 'translateY(20px)',
+        transition: `opacity 0.8s ease ${delay}ms, transform 0.8s ease ${delay}ms, transform 0.3s ease`,
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'center',
+        minHeight: '140px'
       }}
     >
       <div className="text-center">
-        <div className="flex items-center justify-center gap-1 mb-3">
+        <div className="flex items-center justify-center gap-1 mb-2">
           <span 
-            className="font-mono font-bold tracking-tight"
+            className="font-sans font-black tracking-tight"
             style={{ 
-              fontSize: 'clamp(32px, 4vw, 44px)',
-              color: '#4285F4',
-              fontWeight: 700,
+              fontSize: 'clamp(26px, 2.5vw, 34px)',
+              color: '#0F172A',
               lineHeight: 1.1
             }}
           >
-            {countUp}
+            {numberText}
           </span>
           {hasPlus && (
             <span 
-              className="font-mono font-bold"
+              className="font-sans font-black"
               style={{ 
-                fontSize: 'clamp(24px, 3vw, 32px)',
-                color: 'rgba(66, 133, 244, 0.6)',
-                fontWeight: 700,
+                fontSize: 'clamp(20px, 2vw, 24px)',
+                color: 'rgba(15, 23, 42, 0.5)',
                 lineHeight: 1.1
               }}
             >
@@ -157,12 +159,10 @@ function HeroStatCard({ number, label, inView, delay }) {
           )}
         </div>
         <p 
-          className="uppercase tracking-wider font-medium"
+          className="uppercase tracking-[0.15em] font-bold"
           style={{ 
-            fontSize: '13px',
-            letterSpacing: '1.2px',
-            color: 'rgba(255, 255, 255, 0.7)',
-            lineHeight: 1.4,
+            fontSize: '11px',
+            color: '#64748B',
             marginTop: '8px'
           }}
         >
@@ -173,173 +173,7 @@ function HeroStatCard({ number, label, inView, delay }) {
   );
 }
 
-/* ─── Tier 2: Coverage Stats ─── */
-function CoverageStatCard({ number, label, inView, delay }) {
-  const countUp = useCountUp(number, 1800, inView, delay);
-  const hasPlus = String(number).includes('+');
 
-  return (
-    <div
-      className="group rounded-xl p-5 transition-all duration-300 hover:scale-[1.02]"
-      style={{
-        background: '#0A0A0A',
-        border: '1px solid rgba(255, 255, 255, 0.08)',
-        boxShadow: '0 4px 20px rgba(0, 0, 0, 0.5)',
-        opacity: inView ? 1 : 0,
-        transform: inView ? 'translateY(0)' : 'translateY(25px)',
-        transition: `opacity 0.8s ease ${delay}ms, transform 0.8s ease ${delay}ms, transform 0.3s ease`,
-      }}
-    >
-      <div className="text-center">
-        <div className="flex items-center justify-center gap-1 mb-3">
-          <span 
-            className="font-mono font-semibold"
-            style={{ 
-              fontSize: 'clamp(24px, 3vw, 32px)',
-              color: '#4285F4',
-              fontWeight: 600,
-              lineHeight: 1.1
-            }}
-          >
-            {countUp}
-          </span>
-          {hasPlus && (
-            <span 
-              className="font-mono font-semibold"
-              style={{ 
-                fontSize: 'clamp(18px, 2.5vw, 24px)',
-                color: 'rgba(66, 133, 244, 0.6)',
-                fontWeight: 600,
-                lineHeight: 1.1
-              }}
-            >
-              +
-            </span>
-          )}
-        </div>
-        <p 
-          className="font-medium"
-          style={{ 
-            fontSize: '12px',
-            color: 'rgba(255, 255, 255, 0.7)',
-            lineHeight: 1.4,
-            marginTop: '4px'
-          }}
-        >
-          {label}
-        </p>
-      </div>
-    </div>
-  );
-}
-
-/* ─── Tier 3: Dataset Details ─── */
-function DatasetDetails({ images, files, malePercent, femalePercent, inView, delay }) {
-  const imagesCount = useCountUp(images, 1500, inView, delay);
-  const filesDisplay = files > 10000000 ? `${(files / 10000000).toFixed(1)} Cr` : formatForDisplay(String(files), false);
-
-  return (
-    <div
-      className="flex flex-col sm:flex-row items-center justify-center gap-8 sm:gap-12"
-      style={{
-        opacity: inView ? 1 : 0,
-        transform: inView ? 'translateY(0)' : 'translateY(20px)',
-        transition: `opacity 0.8s ease ${delay}ms, transform 0.8s ease ${delay}ms`,
-      }}
-    >
-      {/* Images */}
-      <div className="text-center">
-        <div 
-          className="font-mono font-medium mb-1"
-          style={{ 
-            fontSize: '20px',
-            color: '#42A5F5',
-            fontWeight: 500
-          }}
-        >
-          {imagesCount}
-        </div>
-        <p 
-          style={{ 
-            fontSize: '11px',
-            color: 'rgba(255, 255, 255, 0.7)',
-          }}
-        >
-          Visual Documentation
-        </p>
-      </div>
-
-      {/* Divider */}
-      <div 
-        className="hidden sm:block w-px h-8"
-        style={{ backgroundColor: 'rgba(255, 255, 255, 0.08)' }}
-      />
-
-      {/* Files */}
-      <div className="text-center">
-        <div 
-          className="font-mono font-medium mb-1"
-          style={{ 
-            fontSize: '20px',
-            color: '#42A5F5',
-            fontWeight: 500
-          }}
-        >
-          {filesDisplay}
-        </div>
-        <p 
-          style={{ 
-            fontSize: '11px',
-            color: 'rgba(255, 255, 255, 0.7)',
-          }}
-        >
-          Data Files Collected
-        </p>
-      </div>
-
-      {/* Divider */}
-      <div 
-        className="hidden sm:block w-px h-8"
-        style={{ backgroundColor: 'rgba(255, 255, 255, 0.08)' }}
-      />
-
-      {/* Gender Split */}
-      <div className="text-center" style={{ minWidth: '170px' }}>
-        <div className="flex items-center justify-between gap-4 mb-2">
-          <div className="text-left">
-            <div className="text-[13px] font-semibold" style={{ color: '#42A5F5' }}>
-              {malePercent.toFixed(0)}%
-            </div>
-            <div className="text-[11px]" style={{ color: '#3D5A80' }}>
-              Male
-            </div>
-          </div>
-          <div className="text-right">
-            <div className="text-[13px] font-semibold" style={{ color: '#42A5F5' }}>
-              {femalePercent.toFixed(0)}%
-            </div>
-            <div className="text-[11px]" style={{ color: '#3D5A80' }}>
-              Female
-            </div>
-          </div>
-        </div>
-        <div
-          className="w-full h-2 rounded-full overflow-hidden"
-          style={{ backgroundColor: 'rgba(66, 133, 244, 0.15)' }}
-        >
-          <div
-            style={{
-              width: `${malePercent}%`,
-              height: '100%',
-              backgroundColor: '#4285F4',
-              transition: 'width 0.6s ease',
-            }}
-          />
-        </div>
-      </div>
-    </div>
-  );
-}
 
 export function Stats({ stats }) {
   const [heroRef, heroInView] = useInView();
@@ -405,91 +239,35 @@ export function Stats({ stats }) {
               className="font-display font-bold mb-6"
               style={{ 
                 fontSize: 'clamp(3rem, 7vw, 5rem)',
-                color: '#FFFFFF',
+                color: '#0F172A',
                 fontWeight: 700,
               }}
             >
               India's Voice, In Numbers
             </h2>
             <p 
-              className="text-white/60 text-lg sm:text-xl max-w-2xl mx-auto"
+              className="text-[#64748B] text-lg sm:text-xl max-w-2xl mx-auto"
             >
               The largest open-source speech dataset of Indian languages
             </p>
           </div>
 
-          {/* Tier 1: Hero Stats */}
+          {/* 10 Boxes Grid */}
           <div 
             ref={heroRef}
-            className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8"
-            style={{ marginBottom: '48px' }}
+            className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6"
           >
-            <HeroStatCard 
-              number={totalDuration} 
-              label="Hours of Voice Data" 
-              inView={heroInView} 
-              delay={0} 
-              ref={hoursRef}
-            />
-            <HeroStatCard 
-              number={totalSpeakers} 
-              label="Unique Voices Captured" 
-              inView={heroInView} 
-              delay={100} 
-              ref={speakersRef}
-            />
-            <HeroStatCard 
-              number={totalLanguages} 
-              label="Languages & Dialects" 
-              inView={heroInView} 
-              delay={200} 
-              ref={languagesRef}
-            />
-          </div>
-
-          {/* Tier 2: Coverage Stats */}
-          <div 
-            ref={coverageRef}
-            className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8"
-            style={{ marginBottom: '32px' }}
-          >
-            <CoverageStatCard 
-              number={totalDistricts} 
-              label="of 773 Districts" 
-              inView={coverageInView} 
-              delay={300} 
-              ref={districtsRef}
-            />
-            <CoverageStatCard 
-              number={totalStates} 
-              label="States & Union Territories" 
-              inView={coverageInView} 
-              delay={400} 
-              ref={statesRef}
-            />
-            <CoverageStatCard 
-              number={transcriptionDuration} 
-              label="Hours Transcribed" 
-              inView={coverageInView} 
-              delay={500} 
-              ref={transcribedRef}
-            />
-          </div>
-
-          {/* Tier 3: Dataset Details */}
-          <div 
-            ref={detailsRef}
-            className="w-full"
-          >
-            <DatasetDetails 
-              images={totalImages}
-              files={totalFiles}
-              malePercent={malePercent}
-              femalePercent={femalePercent}
-              inView={detailsInView}
-              delay={600}
-              ref={imagesRef}
-            />
+            <StatCard number="31255.10 hr" label="Total Duration" inView={heroInView} delay={0} />
+            <StatCard number="1,56,534" label="Total Speakers" inView={heroInView} delay={100} />
+            <StatCard number="109" label="Total Languages" inView={heroInView} delay={200} />
+            <StatCard number="2043.39 hr" label="Transcription Duration" inView={heroInView} delay={300} />
+            <StatCard number="165" label="Districts Covered" inView={heroInView} delay={400} />
+            
+            <StatCard number="31" label="States & UT Covered" inView={heroInView} delay={500} />
+            <StatCard number="288429" label="Total Images" inView={heroInView} delay={600} />
+            <StatCard number="45.57 %" label="Male Audio" inView={heroInView} delay={700} />
+            <StatCard number="54.37 %" label="Female Audio" inView={heroInView} delay={800} />
+            <StatCard number="2,20,34,051" label="Total Files" inView={heroInView} delay={900} />
           </div>
         </div>
 
@@ -506,12 +284,12 @@ export function Stats({ stats }) {
                 <span className="w-8 h-px bg-[#4285F4]/30" />
                 About
               </span>
-              <h2 className="font-display text-5xl sm:text-7xl lg:text-8xl font-bold text-white tracking-tight leading-[1.05]">
+              <h2 className="font-display text-5xl sm:text-7xl lg:text-8xl font-bold text-[#0F172A] tracking-tight leading-[1.05]">
                 Mapping India's <br/>
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-white to-white/40">Linguistic DNA</span>
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0F172A] via-[#334155] to-[#64748B]">Linguistic DNA</span>
               </h2>
-              <p className="text-white/80 text-xl sm:text-2xl leading-[1.6] max-w-3xl font-light">
-                India's billion+ citizens speak in hundreds of languages and thousands of dialects yet most language AI is trained on a fraction of this diversity. <span className="text-white font-medium">Project Vaani is changing that.</span> We're building a meticulously curated, open-source speech corpus spanning every district in India, capturing the authentic way Indians speak—not textbook language, but real voices from real communities.
+              <p className="text-[#334155] text-xl sm:text-2xl leading-[1.6] max-w-3xl font-light">
+                India's billion+ citizens speak in hundreds of languages and thousands of dialects yet most language AI is trained on a fraction of this diversity. <span className="text-[#0F172A] font-medium">Project Vaani is changing that.</span> We're building a meticulously curated, open-source speech corpus spanning every district in India, capturing the authentic way Indians speak—not textbook language, but real voices from real communities.
               </p>
 
               {/* Tech cards */}
@@ -523,7 +301,7 @@ export function Stats({ stats }) {
                 ].map((tech) => (
                   <div
                     key={tech.code}
-                    className="rounded-xl px-5 py-3 flex items-center gap-3 bg-[#0A0A0A] border border-[rgba(255,255,255,0.08)] hover:bg-[#111111] transition-colors"
+                    className="rounded-xl px-5 py-3 flex items-center gap-3 bg-[#FFFFFF] border border-[rgba(15,23,42,0.08)] hover:bg-[#F8FAFC] transition-colors"
                   >
                     <div className="flex items-end gap-[2px] h-4" aria-hidden="true">
                       {[0.6, 1, 0.4, 0.8].map((h, i) => (
@@ -536,7 +314,7 @@ export function Stats({ stats }) {
                     </div>
                     <div>
                       <span className="font-mono text-xs text-[#4285F4] font-bold">{tech.code}</span>
-                      <span className="text-xs text-white/70 ml-2">{tech.label}</span>
+                      <span className="text-xs text-[#64748B] ml-2">{tech.label}</span>
                     </div>
                   </div>
                 ))}

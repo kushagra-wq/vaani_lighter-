@@ -165,6 +165,7 @@ const HomepageDataAndMaps = ({ data }) => {
   const [state, setState] = useState("india");
   const [popup, setPopup] = useState(false);
   const [districtName, setDistrictName] = useState("");
+  const [searchQuery, setSearchQuery] = useState("");
 
   const aggregateData = data?.aggregates?.["all"] || {};
 
@@ -201,6 +202,7 @@ const HomepageDataAndMaps = ({ data }) => {
   const handleBacktoState = () => {
     setDataLevel("states");
     setState("india");
+    setSearchQuery("");
   };
 
   const hadleClickDistrict = (district) => {
@@ -208,29 +210,51 @@ const HomepageDataAndMaps = ({ data }) => {
     setPopup(true);
   };
 
+  const handleSearch = (e) => {
+    e.preventDefault();
+    if (!searchQuery.trim()) return;
+    const query = searchQuery.trim().toLowerCase();
+
+    // Find matching state
+    const matchedState = stateWiseData.find(s => s.id.toLowerCase() === query || s.id.toLowerCase().includes(query));
+    if (matchedState) {
+      handleOnClickState(matchedState.id);
+      setSearchQuery("");
+      return;
+    }
+
+    // Find matching district if state not found
+    const allDistricts = data?.data?.["all"] || [];
+    const matchedDistrict = allDistricts.find(d => d.id.toLowerCase() === query || d.id.toLowerCase().includes(query));
+    if (matchedDistrict) {
+      handleOnClickState(matchedDistrict.state);
+      setSearchQuery("");
+    }
+  };
+
   return (
     <>
       <section className="w-full ">
         {popup && <Model districtName={districtName} setPopup={setPopup} />}
-        <div className="pt-5 flex flex-col gap-6 justify-center md:grid md:grid-cols-2 md:gap-8 md:p-10 text-white relative">
+        <div className="pt-5 flex flex-col gap-6 justify-center md:grid md:grid-cols-2 md:gap-8 md:p-10 text-[#0F172A] relative">
           
           {/* Decorative left-glow behind cards */}
           <div className="absolute top-1/4 left-0 w-[400px] h-[400px] bg-[#4285F4] rounded-full blur-[150px] opacity-[0.05] pointer-events-none"></div>
 
           <div className="overflow-x-hidden overflow-y-auto pb-5 w-full h-[600px] pr-2 custom-scrollbar">
             {/* Header info bar */}
-            <div className="flex items-center justify-between mb-4 sticky top-0 bg-[#050505]/90 backdrop-blur-md p-3 px-4 rounded-xl border border-white/5 z-20 shadow-md">
+            <div className="flex items-center justify-between mb-4 sticky top-0 bg-[#FFFFFF]/90 backdrop-blur-md p-3 px-4 rounded-xl border border-[rgba(15,23,42,0.08)] z-20 shadow-sm">
               <div className="flex items-center gap-3">
                 {dataLevel === "districts" && (
                   <button
                     onClick={() => handleBacktoState()}
-                    className="p-1.5 bg-white/5 hover:bg-[#4285F4]/20 hover:text-[#4285F4] transition-colors rounded-lg border border-white/10 flex items-center justify-center shrink-0"
+                    className="p-1.5 bg-[#F8FAFC] hover:bg-[#4285F4]/20 hover:text-[#4285F4] transition-colors rounded-lg border border-[rgba(15,23,42,0.08)] flex items-center justify-center shrink-0"
                     title="Back to States"
                   >
                     <ArrowLeftIcon className="h-4 w-4" />
                   </button>
                 )}
-                <span className="font-display font-semibold text-lg tracking-wide text-white">
+                <span className="font-display font-semibold text-lg tracking-wide text-[#0F172A]">
                   {dataLevel === "districts" ? state : "India Regions"}
                 </span>
               </div>
@@ -238,6 +262,28 @@ const HomepageDataAndMaps = ({ data }) => {
                 {dataLevel === "states" ? "States" : "Districts"}
               </span>
             </div>
+
+            {/* Premium Search Bar */}
+            <form onSubmit={handleSearch} className="mb-6 relative z-10">
+              <div className="relative flex items-center w-full h-12 rounded-xl focus-within:shadow-lg bg-white overflow-hidden border border-[rgba(15,23,42,0.1)] focus-within:border-[#4285F4] transition-all duration-300">
+                <div className="grid place-items-center h-full w-12 text-[#64748B]">
+                  <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                  </svg>
+                </div>
+                <input
+                  className="peer h-full w-full outline-none text-sm text-[#0F172A] pr-2 bg-transparent placeholder-[#64748B]"
+                  type="text"
+                  id="search"
+                  placeholder="search state or region"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                /> 
+                <button type="submit" className="h-full px-5 text-sm font-semibold text-white bg-[#4285F4] hover:bg-[#1967D2] transition-colors shadow-inner">
+                  Search
+                </button>
+              </div>
+            </form>
 
             <div className="flex flex-col gap-4">
               {dataLevel === "states" && stateWiseData?.map((elements) => {
@@ -247,35 +293,35 @@ const HomepageDataAndMaps = ({ data }) => {
                   <div 
                     key={elements.id} 
                     onClick={() => handleOnClickState(elements.id)}
-                    className="group bg-[#0A0A0A]/60 border border-white/10 hover:border-[#4285F4]/50 hover:bg-[#111111]/90 rounded-2xl p-5 transition-all cursor-pointer backdrop-blur-sm shadow-xl shadow-black/50"
+                    className="group bg-[#FFFFFF] border border-[rgba(15,23,42,0.08)] hover:border-[#4285F4]/50 hover:bg-[#F8FAFC] rounded-2xl p-5 transition-all cursor-pointer backdrop-blur-sm shadow-[0_4px_20px_rgba(0,0,0,0.05)]"
                   >
                     <div className="flex justify-between items-start mb-4">
-                      <h3 className="font-display font-bold text-xl text-white group-hover:text-[#4285F4] transition-colors">{elements.id}</h3>
+                      <h3 className="font-display font-bold text-xl text-[#0F172A] group-hover:text-[#4285F4] transition-colors">{elements.id}</h3>
                       <span className="text-xs font-mono text-[#4285F4] uppercase tracking-widest bg-[#4285F4]/10 px-2.5 py-1 rounded-full border border-[#4285F4]/20 whitespace-nowrap">
                         {numLangs} Lang{numLangs !== 1 && 's'}
                       </span>
                     </div>
 
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                      <div className="flex flex-col bg-white/5 border border-white/5 rounded-xl p-3">
-                        <span className="text-[10px] font-bold text-white/50 uppercase tracking-widest mb-1">Record (Hrs)</span>
-                        <span className="text-sm font-semibold text-white">{elements.total_duration_hrs.toFixed(2)}</span>
+                      <div className="flex flex-col bg-[#F8FAFC] border border-[rgba(15,23,42,0.08)] rounded-xl p-3">
+                        <span className="text-[10px] font-bold text-[#64748B] uppercase tracking-widest mb-1">Record (Hrs)</span>
+                        <span className="text-sm font-semibold text-[#0F172A]">{elements.total_duration_hrs.toFixed(2)}</span>
                       </div>
-                      <div className="flex flex-col bg-white/5 border border-white/5 rounded-xl p-3">
-                        <span className="text-[10px] font-bold text-white/50 uppercase tracking-widest mb-1">Speakers</span>
-                        <span className="text-sm font-semibold text-white">{elements.total_speakers}</span>
+                      <div className="flex flex-col bg-[#F8FAFC] border border-[rgba(15,23,42,0.08)] rounded-xl p-3">
+                        <span className="text-[10px] font-bold text-[#64748B] uppercase tracking-widest mb-1">Speakers</span>
+                        <span className="text-sm font-semibold text-[#0F172A]">{elements.total_speakers}</span>
                       </div>
-                      <div className="flex flex-col bg-white/5 border border-white/5 rounded-xl p-3 col-span-2 sm:col-span-1">
-                        <span className="text-[10px] font-bold text-white/50 uppercase tracking-widest mb-1">Transcript (Hrs)</span>
-                        <span className="text-sm font-semibold text-white">
+                      <div className="flex flex-col bg-[#F8FAFC] border border-[rgba(15,23,42,0.08)] rounded-xl p-3 col-span-2 sm:col-span-1">
+                        <span className="text-[10px] font-bold text-[#64748B] uppercase tracking-widest mb-1">Transcript (Hrs)</span>
+                        <span className="text-sm font-semibold text-[#0F172A]">
                            {elements.transcription_duration_state ? parseFloat(elements.transcription_duration_state).toFixed(2) : "0.00"}
                         </span>
                       </div>
                     </div>
 
-                    <div className="mt-4 pt-3 border-t border-white/5">
-                      <span className="text-[10px] font-bold text-white/40 uppercase tracking-widest block mb-1">Languages Recorded</span>
-                      <p className="text-xs text-white/70 leading-relaxed max-w-[90%] truncate" title={elements.language_duration_string}>
+                    <div className="mt-4 pt-3 border-t border-[rgba(15,23,42,0.08)]">
+                      <span className="text-[10px] font-bold text-[#64748B] uppercase tracking-widest block mb-1">Languages Recorded</span>
+                      <p className="text-xs text-[#334155] leading-relaxed max-w-[90%] truncate" title={elements.language_duration_string}>
                         {elements.language_duration_string}
                       </p>
                     </div>
@@ -289,35 +335,35 @@ const HomepageDataAndMaps = ({ data }) => {
                   <div 
                     key={elements.id} 
                     onClick={() => hadleClickDistrict(elements.id)}
-                    className="group bg-[#0A0A0A]/60 border border-white/10 hover:border-[#4285F4]/50 hover:bg-[#111111]/90 rounded-2xl p-5 transition-all cursor-pointer backdrop-blur-sm shadow-xl shadow-black/50"
+                    className="group bg-[#FFFFFF] border border-[rgba(15,23,42,0.08)] hover:border-[#4285F4]/50 hover:bg-[#F8FAFC] rounded-2xl p-5 transition-all cursor-pointer backdrop-blur-sm shadow-[0_4px_20px_rgba(0,0,0,0.05)]"
                   >
                     <div className="flex justify-between items-start mb-4">
-                      <h3 className="font-display font-bold text-xl text-white group-hover:text-[#4285F4] transition-colors">{elements.id}</h3>
+                      <h3 className="font-display font-bold text-xl text-[#0F172A] group-hover:text-[#4285F4] transition-colors">{elements.id}</h3>
                       <span className="text-xs font-mono text-[#4285F4] uppercase tracking-widest bg-[#4285F4]/10 px-2.5 py-1 rounded-full border border-[#4285F4]/20 whitespace-nowrap">
                         {elements.languageCount} Lang{elements.languageCount !== 1 && 's'}
                       </span>
                     </div>
 
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                      <div className="flex flex-col bg-white/5 border border-white/5 rounded-xl p-3">
-                        <span className="text-[10px] font-bold text-white/50 uppercase tracking-widest mb-1">Record (Hrs)</span>
-                        <span className="text-sm font-semibold text-white">{elements.duration_per_district_hrs.toFixed(2)}</span>
+                      <div className="flex flex-col bg-[#F8FAFC] border border-[rgba(15,23,42,0.08)] rounded-xl p-3">
+                        <span className="text-[10px] font-bold text-[#64748B] uppercase tracking-widest mb-1">Record (Hrs)</span>
+                        <span className="text-sm font-semibold text-[#0F172A]">{elements.duration_per_district_hrs.toFixed(2)}</span>
                       </div>
-                      <div className="flex flex-col bg-white/5 border border-white/5 rounded-xl p-3">
-                        <span className="text-[10px] font-bold text-white/50 uppercase tracking-widest mb-1">Speakers</span>
-                        <span className="text-sm font-semibold text-white">{elements.spks_per_district}</span>
+                      <div className="flex flex-col bg-[#F8FAFC] border border-[rgba(15,23,42,0.08)] rounded-xl p-3">
+                        <span className="text-[10px] font-bold text-[#64748B] uppercase tracking-widest mb-1">Speakers</span>
+                        <span className="text-sm font-semibold text-[#0F172A]">{elements.spks_per_district}</span>
                       </div>
-                      <div className="flex flex-col bg-white/5 border border-white/5 rounded-xl p-3 col-span-2 sm:col-span-1">
-                        <span className="text-[10px] font-bold text-white/50 uppercase tracking-widest mb-1">Transcript (Hrs)</span>
-                        <span className="text-sm font-semibold text-white">
+                      <div className="flex flex-col bg-[#F8FAFC] border border-[rgba(15,23,42,0.08)] rounded-xl p-3 col-span-2 sm:col-span-1">
+                        <span className="text-[10px] font-bold text-[#64748B] uppercase tracking-widest mb-1">Transcript (Hrs)</span>
+                        <span className="text-sm font-semibold text-[#0F172A]">
                            {parseFloat(elements.transcription_duration).toFixed(2)}
                         </span>
                       </div>
                     </div>
 
-                    <div className="mt-4 pt-3 border-t border-white/5">
-                      <span className="text-[10px] font-bold text-white/40 uppercase tracking-widest block mb-1">Languages Recorded</span>
-                      <p className="text-xs text-white/70 leading-relaxed max-w-[90%] truncate" title={elements.language}>
+                    <div className="mt-4 pt-3 border-t border-[rgba(15,23,42,0.08)]">
+                      <span className="text-[10px] font-bold text-[#64748B] uppercase tracking-widest block mb-1">Languages Recorded</span>
+                      <p className="text-xs text-[#334155] leading-relaxed max-w-[90%] truncate" title={elements.language}>
                         {elements.language}
                       </p>
                     </div>
@@ -365,15 +411,15 @@ const HomepageDataAndMaps = ({ data }) => {
                   }}
                   tooltip={(e) => (
                     <>
-                      <div className="bg-[#111111]/90 backdrop-blur border border-white/10 shadow-2xl rounded-lg p-3 sm:p-4 text-white">
+                      <div className="bg-[#FFFFFF]/90 backdrop-blur border border-[rgba(15,23,42,0.08)] shadow-2xl rounded-lg p-3 sm:p-4 text-[#0F172A]">
                         <div className={"text-sm font-display font-semibold mb-2 text-[#4285F4]"}>
                           {e.feature.id}
                         </div>
-                        <div className={"text-xs font-mono text-white/70 mb-1"}>
-                          <span className="text-white">Record Duration:</span> {e.feature.value} Hr
+                        <div className={"text-xs font-mono text-[#64748B] mb-1"}>
+                          <span className="text-[#0F172A]">Record Duration:</span> {e.feature.value} Hr
                         </div>
-                        <div className={"text-xs font-mono text-white/70"}>
-                          <span className="text-white">Speaker Count:</span> {e.feature.data?.total_speakers}
+                        <div className={"text-xs font-mono text-[#64748B]"}>
+                          <span className="text-[#0F172A]">Speaker Count:</span> {e.feature.data?.total_speakers}
                         </div>
                       </div>
                     </>
@@ -429,18 +475,18 @@ const HomepageDataAndMaps = ({ data }) => {
                       if (e.feature.data) {
                         return (
                           <>
-                            <div className="bg-[#111111]/90 backdrop-blur border border-white/10 shadow-2xl rounded-lg p-3 sm:p-4 text-white">
+                            <div className="bg-[#FFFFFF]/90 backdrop-blur border border-[rgba(15,23,42,0.08)] shadow-2xl rounded-lg p-3 sm:p-4 text-[#0F172A]">
                               <span className={"text-[#4285F4] text-[10px] uppercase tracking-widest font-bold block mb-2"}>
                                 Click to explore region
                               </span>
                               <div className={"text-sm font-display font-semibold mb-2"}>
                                 {e.feature.id}
                               </div>
-                              <div className={"text-xs font-mono text-white/70 mb-1"}>
-                                <span className="text-white">Duration:</span> {e.feature.value} Hr
+                              <div className={"text-xs font-mono text-[#64748B] mb-1"}>
+                                <span className="text-[#0F172A]">Duration:</span> {e.feature.value} Hr
                               </div>
-                              <div className={"text-xs font-mono text-white/70"}>
-                                <span className="text-white">Speakers:</span>{" "}
+                              <div className={"text-xs font-mono text-[#64748B]"}>
+                                <span className="text-[#0F172A]">Speakers:</span>{" "}
                                 {dataLevel === "states"
                                   ? e.feature.data?.total_speakers
                                   : e.feature.data?.spks_per_district}
@@ -453,7 +499,7 @@ const HomepageDataAndMaps = ({ data }) => {
                       }
                     }}
                   />
-                  <p className="flex justify-center text-center font-medium text-xs sm:text-sm text-white/60 mt-4 leading-relaxed max-w-xl mx-auto">
+                  <p className="flex justify-center text-center font-medium text-xs sm:text-sm text-[#64748B] mt-4 leading-relaxed max-w-xl mx-auto">
                     The colors on the map indicate the recorded duration in
                     hours for each{" "}
                     {dataLevel === "states" ? "state." : "district."} Click on

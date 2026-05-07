@@ -24,7 +24,7 @@ function MobileNavLink({ href, children, index }) {
     <Popover.Button
       as={Link}
       href={href}
-      className="block w-full py-3 text-xl font-medium text-white/80 hover:text-[#4285F4] transition-colors animate-fade-up"
+      className="block w-full py-3 text-xl font-medium text-[#334155] hover:text-[#4285F4] transition-colors animate-fade-up"
       style={{ animationDelay: `${index * 80}ms` }}
     >
       {children}
@@ -36,7 +36,7 @@ function MobileNavIcon({ open }) {
   return (
     <svg
       aria-hidden="true"
-      className="h-5 w-5 overflow-visible stroke-white"
+      className="h-5 w-5 overflow-visible stroke-[#0F172A]"
       fill="none"
       strokeWidth={2}
       strokeLinecap="round"
@@ -57,7 +57,7 @@ function MobileNavigation() {
   return (
     <Popover>
       <Popover.Button
-        className="relative z-10 flex h-10 w-10 items-center justify-center rounded-lg hover:bg-white/10 ui-not-focus-visible:outline-none transition-colors"
+        className="relative z-10 flex h-10 w-10 items-center justify-center rounded-lg hover:bg-[#0F172A]/10 ui-not-focus-visible:outline-none transition-colors"
         aria-label="Toggle Navigation"
       >
         {({ open }) => <MobileNavIcon open={open} />}
@@ -72,7 +72,7 @@ function MobileNavigation() {
           leaveFrom="opacity-100"
           leaveTo="opacity-0"
         >
-          <Popover.Overlay className="fixed inset-0 bg-black/80 backdrop-blur-sm" />
+          <Popover.Overlay className="fixed inset-0 bg-white/80 backdrop-blur-sm" />
         </Transition.Child>
         <Transition.Child
           as={Fragment}
@@ -86,14 +86,14 @@ function MobileNavigation() {
           <Popover.Panel
             as="div"
             className="fixed inset-x-4 top-20 flex origin-top flex-col rounded-2xl p-8 z-50"
-            style={{ background: '#0A0A0A', border: '1px solid rgba(66, 133, 244, 0.2)' }}
+            style={{ background: '#FFFFFF', border: '1px solid rgba(15, 23, 42, 0.1)' }}
           >
             {NAV_LINKS.map((link, i) => (
               <MobileNavLink key={link.label} href={link.href} index={i}>
                 {link.label}
               </MobileNavLink>
             ))}
-            <hr className="my-4 border-white/10" />
+            <hr className="my-4 border-[#0F172A]/10" />
             <Popover.Button
               as={Link}
               href="https://huggingface.co/datasets/ARTPARK-IISc/VAANI"
@@ -122,7 +122,7 @@ export function Header() {
 
   return (
     <div className="fixed top-0 left-0 right-0 z-50">
-      <nav className={scrolled ? 'bg-black/80 backdrop-blur-md border-b border-[#4285F4]/20 transition-all duration-300' : 'bg-transparent transition-all duration-300'}>
+      <nav className={scrolled ? 'bg-[#F8FAFC]/90 backdrop-blur-md border-b border-[#4285F4]/20 transition-all duration-300' : 'bg-transparent transition-all duration-300'}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center h-24">
             {/* Left: Vaani Logo (Icon + White Text) */}
@@ -137,7 +137,7 @@ export function Header() {
                     priority 
                   />
                 </div>
-                <span className="text-2xl font-bold text-white tracking-tight group-hover:text-[#4285F4] transition-colors duration-300">
+                <span className="text-2xl font-bold text-[#0F172A] tracking-tight group-hover:text-[#4285F4] transition-colors duration-300">
                   Vaani
                 </span>
               </Link>
@@ -149,7 +149,7 @@ export function Header() {
                 <Link
                   key={link.label}
                   href={link.href}
-                  className="relative text-lg font-bold text-white/90 hover:text-[#4285F4] transition-colors group tracking-wide whitespace-nowrap"
+                  className="relative text-lg font-bold text-[#0F172A]/90 hover:text-[#4285F4] transition-colors group tracking-wide whitespace-nowrap"
                 >
                   {link.label}
                   <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#4285F4] rounded-full transition-all duration-300 group-hover:w-full" />
@@ -157,11 +157,19 @@ export function Header() {
               ))}
             </div>
 
-            {/* Right: Institutional Logos (Swapped and Transparent) */}
-            <div className="hidden md:flex flex-shrink-0 justify-end items-center gap-8 pl-10">
-              <div className="flex items-center gap-8 border-l border-white/10 pl-8 flex-shrink-0">
+            {/* Right: Feedback & Institutional Logos */}
+            <div className="hidden md:flex flex-shrink-0 justify-end items-center gap-6 pl-8">
+              <a 
+                href="https://docs.google.com/forms/d/e/1FAIpQLSe8K8M4o52P75-rADIklwDzRSsVLT79ATnt-cRbkdroh6H13Q/viewform"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm font-bold text-[#4285F4] border border-[#4285F4] hover:bg-[#4285F4] hover:text-white px-5 py-2 rounded-full transition-colors"
+              >
+                Feedback
+              </a>
+              <div className="flex items-center gap-6 border-l border-[#0F172A]/10 pl-6 flex-shrink-0">
                 <Link href="https://www.iisc.ac.in/" target="_blank" className="hover:scale-110 transition-transform">
-                  <Image src={IIScLogo} alt="IISc" height={40} className="h-10 w-auto object-contain brightness-0 invert" />
+                  <Image src={IIScLogo} alt="IISc" height={40} className="h-10 w-auto object-contain" />
                 </Link>
                 <Link href="https://artpark.in/" target="_blank" className="hover:scale-110 transition-transform">
                   <Image src={ArtparkLogo} alt="Artpark" height={36} className="h-9 w-auto object-contain" />
@@ -173,7 +181,7 @@ export function Header() {
             <div className="md:hidden flex items-center">
               <button
                 onClick={() => setIsOpen(!isOpen)}
-                className="p-2 rounded-lg text-white/70 hover:text-white hover:bg-white/10 transition-colors"
+                className="p-2 rounded-lg text-[#64748B] hover:text-[#0F172A] hover:bg-[#0F172A]/10 transition-colors"
                 aria-label="Toggle menu"
               >
                 {isOpen ? <XIcon className="h-6 w-6" /> : <MenuIcon className="h-6 w-6" />}
@@ -193,18 +201,25 @@ export function Header() {
           leaveFrom="opacity-100 translate-y-0"
           leaveTo="opacity-0 translate-y-1"
         >
-          <div className="md:hidden absolute top-20 left-0 right-0 bg-black/95 backdrop-blur-xl border-b border-white/10 py-6 px-4 space-y-4">
+          <div className="md:hidden absolute top-20 left-0 right-0 bg-[#FFFFFF]/95 backdrop-blur-xl border-b border-[#0F172A]/10 py-6 px-4 space-y-4">
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.label}
                 href={link.href}
                 onClick={() => setIsOpen(false)}
-                className="block text-xl font-medium text-white/80 hover:text-[#4285F4] transition-colors px-4 py-2"
+                className="block text-xl font-medium text-[#334155] hover:text-[#4285F4] transition-colors px-4 py-2"
               >
                 {link.label}
               </Link>
             ))}
-            <div className="pt-4 border-t border-white/10 px-4">
+            <div className="pt-4 border-t border-[#0F172A]/10 px-4 space-y-3">
+              <Link
+                href="https://docs.google.com/forms/d/e/1FAIpQLSe8K8M4o52P75-rADIklwDzRSsVLT79ATnt-cRbkdroh6H13Q/viewform"
+                target="_blank"
+                className="block w-full text-center py-3 rounded-xl border border-[#4285F4] text-[#4285F4] hover:bg-[#4285F4]/10 transition-colors font-bold"
+              >
+                Feedback
+              </Link>
               <Link
                 href="https://huggingface.co/datasets/ARTPARK-IISc/VAANI"
                 target="_blank"

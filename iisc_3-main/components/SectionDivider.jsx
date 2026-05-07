@@ -71,9 +71,9 @@ function VoiceflowVariant({ inView, accent }) {
             <stop offset="100%" stopColor="#FF9933" stopOpacity="0" />
           </linearGradient>
           <linearGradient id="flow-grad-2" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0" />
-            <stop offset="50%" stopColor="#FFFFFF" stopOpacity="0.3" />
-            <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+            <stop offset="0%" stopColor="#4285F4" stopOpacity="0" />
+            <stop offset="50%" stopColor="#4285F4" stopOpacity="0.3" />
+            <stop offset="100%" stopColor="#4285F4" stopOpacity="0" />
           </linearGradient>
           <linearGradient id="flow-grad-3" x1="0%" y1="0%" x2="100%" y2="0%">
             <stop offset="0%" stopColor="#138808" stopOpacity="0" />

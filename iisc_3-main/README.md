@@ -1,106 +1,56 @@
-# Vaani Homepage Project
+# Project Vaani Lite
 
-This project is the homepage for the Vaani project. Below you will find instructions to set up the project and details about the main entry point of the application.
+Vaani Lite is the official modernized, high-performance landing interface for **Project Vaani**—one of the largest open-source speech datasets of Indian languages, capturing the linguistic diversity of India.
 
-## Project Setup
+## 🚀 Overview
 
-To set up the project, follow these steps:
+This repository houses the frontend web interface designed to showcase Project Vaani's monumental scale. Built for the web with an enterprise-ready, premium light theme, Vaani Lite highlights the vast dataset size, visual documentation, and demographic distribution of audio files collected from across the Indian subcontinent.
+
+### ✨ Key Features
+- **Modern Premium Interface**: A high-fidelity, high-contrast light theme with rich typography, glassmorphism, and complex visual layer rendering (smoky canvas waves, floating text).
+- **Interactive Data Mapping**: An integrated Indian interactive map enabling users to explore language distribution directly down to the district level.
+- **Dynamic Stats Board**: A symmetrical 10-box layout reflecting the exact real-time numbers of the Vaani corpus (31,255+ hours, 1.5L+ speakers, 109 languages).
+- **High Performance**: Transitioned from legacy components to a streamlined Next.js architecture, focusing heavily on reducing load times and prioritizing smooth 60fps animations.
+
+## 🛠 Tech Stack
+
+- **Framework**: [Next.js](https://nextjs.org/) (React)
+- **Styling**: [Tailwind CSS](https://tailwindcss.com/)
+- **Animations**: Custom CSS Keyframes, HTML5 Canvas API, and GSAP
+- **Mapping**: Interactive D3 / TopoJSON integration
+
+## 📦 Local Development
 
 1. **Clone the repository:**
-    ```sh
-    git clone https://github.com/NewronAI/ldai.git
-    cd ldai
-    ```
+   ```bash
+   git clone https://github.com/yourusername/vaanilite.git
+   cd vaanilite
+   ```
 
 2. **Install dependencies:**
-    ```sh
-    yarn install
-    ```
+   Make sure you have Node.js and Yarn installed.
+   ```bash
+   yarn install
+   ```
 
 3. **Run the development server:**
-    ```sh
-    yarn dev
-    ```
+   ```bash
+   yarn dev
+   ```
+   Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-    Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🗂 Project Structure
 
-## Main Entry Point
+The codebase is organized modularly to be highly readable and extensible:
 
-The main entry point of this project is the `index.js` file located in the `pages` directory.
+- `/components`: The core UI building blocks of the application.
+  - `Hero.jsx`: The premium entry banner with custom smoky wave canvas animations.
+  - `Stats.jsx`: The 10-grid numeric dashboard of dataset milestones.
+  - `HomepageDataAndMaps.js`: The interactive Indian SVG map explorer.
+  - `Header.jsx` & `Footer.jsx`: The primary navigation and global information sections.
+- `/pages`: Next.js file-based routing. `index.js` serves as the primary assembly point.
+- `/public`: Static assets, images, and TopoJSON map data.
+- `/styles`: Global stylesheets, including custom Tailwind configurations and keyframe definitions.
 
-### Overview of components used in `index.js`
-
-- **Header:** Displays the header of the webpage.
-- **Hero:** The main hero section of the homepage.
-- **Stats:** Shows various statistics fetched from the API.
-- **ExploreData:** Allows users to explore data visually using the indian map.
-- **DownloadSection:** Section where user is redirected to data hosting platform.
-- **Team:** Information about the team behind the project.
-- **ArticlesSection:** Displays articles or posts.
-- **Faqs:** Frequently Asked Questions section.
-- **Footer:** The footer of the webpage.
-
-### Data Fetching
-
-The `getStaticProps` function handles data fetching from an external API endpoint and prepares it to be passed as props to the `Home` component.
-
-### Revalidation
-
-The `getStaticProps` function revalidates the data every 600 seconds (10 minutes) to ensure the homepage displays up-to-date information.
-
----
-
-Follow the instructions above to set up and understand the structure of the Vaani homepage project.
-
-
-## Contributing
-
-We welcome contributions to improve the code and functionality of this project. Here are some ways you can contribute:
-
-### Fork the Repository
-- Click the "Fork" button at the top right of this page to create a copy of this repository in your GitHub account.
-
-### Clone the Repository
-- Clone your forked repository to your local machine:
-
-```sh
-git clone https://github.com/yourusername/climate-models.git
-
-```
-
-### Create a New Branch
-- Create a new branch for your feature or bugfix:
-
-```sh
-git checkout -b feature-name
-```
-
-### Make Your Changes
-
-- Make your changes to the code.
-
-### Commit Your Changes
-
-- Commit your changes with a meaningful commit message:
-
-```sh
-git commit -m "Add feature-name"
-```
-
-### Push to Your Branch
-- Push your changes to your forked repository:
-```sh
-git push origin feature-name
-
-```
-
-### Create a Pull Request
-- Create a pull request to the main repository with a description of your changes.
-
-### Code Style
-- Follow PEP8 guidelines for Python code.
-- Use meaningful variable and function names.
-- Add comments and docstrings to your code for better readability.
-
-
-Thank you for your contributions!
+## 🤝 Community & Feedback
+Project Vaani is an open initiative. If you notice an issue with the dataset display or want to contribute to the visual interface, you can submit feedback through the integrated Google Form links located in the platform's header and footer.

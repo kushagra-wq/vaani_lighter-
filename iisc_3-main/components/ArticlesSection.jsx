@@ -64,11 +64,11 @@ function ArticleCard({ article, index, inView, featured = false }) {
           opacity: inView ? 1 : 0,
           transform: inView ? 'translateY(0) scale(1)' : 'translateY(40px) scale(0.96)',
           transition: 'opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1)',
-          background: '#0A0A0A',
-          border: '1px solid rgba(255, 255, 255, 0.08)',
-          boxShadow: '0 4px 20px rgba(0, 0, 0, 0.5)'
+          background: '#FFFFFF',
+          border: '1px solid rgba(15, 23, 42, 0.08)',
+          boxShadow: '0 4px 20px rgba(0, 0, 0, 0.05)'
         }}
-        className={`group rounded-2xl overflow-hidden hover:bg-[#111111] transition-all duration-400 flex flex-col h-full ${featured ? 'row-span-2' : ''}`}
+        className={`group rounded-2xl overflow-hidden hover:bg-[#F8FAFC] transition-all duration-400 flex flex-col h-full ${featured ? 'row-span-2' : ''}`}
       >
         <div className={`relative ${featured ? 'h-64' : 'h-44'} overflow-hidden`}>
           <Image
@@ -78,17 +78,17 @@ function ArticleCard({ article, index, inView, featured = false }) {
             className="object-cover group-hover:scale-105 transition-transform duration-500"
             sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#1A1A2E] to-transparent opacity-60" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#FFFFFF] to-transparent opacity-60" />
         </div>
         <div className="p-6 flex flex-col flex-1">
           <p className="text-xs font-mono text-[#4285F4] tracking-wider mb-3">
             {article.date}
           </p>
-          <h3 className={`${featured ? 'text-lg' : 'text-base'} font-semibold text-white leading-snug flex-1 group-hover:text-[#4285F4] transition-colors`}>
+          <h3 className={`${featured ? 'text-lg' : 'text-base'} font-semibold text-[#0F172A] leading-snug flex-1 group-hover:text-[#4285F4] transition-colors`}>
             {article.articleTitle}
           </h3>
-          <div className="mt-4 pt-4 border-t border-white/10 flex items-center justify-between">
-            <span className="text-xs text-white/70">By {article.authorName}</span>
+          <div className="mt-4 pt-4 border-t border-[rgba(15,23,42,0.08)] flex items-center justify-between">
+            <span className="text-xs text-[#64748B]">By {article.authorName}</span>
             <span className="text-xs font-semibold text-[#4285F4] group-hover:gap-2 flex items-center gap-1 transition-all">
               Read
               <svg className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
@@ -122,7 +122,7 @@ export function ArticlesSection() {
             <span className="inline-flex items-center gap-2 font-mono text-sm tracking-widest uppercase text-[#4285F4] mb-4">
               In The News
             </span>
-            <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight leading-tight">
+            <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-[#0F172A] tracking-tight leading-tight">
               Vaani in the Press
             </h2>
           </div>

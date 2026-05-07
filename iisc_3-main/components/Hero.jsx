@@ -31,15 +31,13 @@ function HeroWaveform() {
     resize();
     window.addEventListener('resize', resize);
 
-    /* Wave layer definitions — Indian Flag Theme (Orange, White, Green) */
+    /* Wave layer definitions — Smoky Premium Theme for Light Background */
     const layers = [
-      { freq: 0.003, amp: 45, speed: 0.012, color: 'rgba(255, 153, 51, 0.55)', width: 2.8 },  // Saffron/Orange
-      { freq: 0.005, amp: 30, speed: 0.018, color: 'rgba(255, 255, 255, 0.45)', width: 2.2 },  // White
-      { freq: 0.004, amp: 55, speed: 0.010, color: 'rgba(19, 136, 8, 0.35)', width: 2.0 },   // Green
-      { freq: 0.007, amp: 20, speed: 0.025, color: 'rgba(255, 153, 51, 0.40)', width: 1.6 },  // Saffron accent
-      { freq: 0.006, amp: 38, speed: 0.015, color: 'rgba(255, 255, 255, 0.30)', width: 1.8 },  // White accent
-      { freq: 0.009, amp: 15, speed: 0.030, color: 'rgba(19, 136, 8, 0.35)', width: 1.2 },    // Green ripple
-      { freq: 0.002, amp: 65, speed: 0.008, color: 'rgba(255, 255, 255, 0.20)', width: 1.5 },  // White breath
+      { freq: 0.003, amp: 65, speed: 0.008, color: 'rgba(66, 133, 244, 0.25)', width: 4.0 },  // Blue Core
+      { freq: 0.004, amp: 45, speed: 0.012, color: 'rgba(15, 23, 42, 0.15)', width: 6.0 },  // Slate Accent
+      { freq: 0.002, amp: 85, speed: 0.006, color: 'rgba(66, 133, 244, 0.15)', width: 8.0 },  // Wide Blue
+      { freq: 0.006, amp: 30, speed: 0.015, color: 'rgba(100, 116, 139, 0.1)', width: 3.0 },  // Silver
+      { freq: 0.005, amp: 55, speed: 0.010, color: 'rgba(25, 103, 210, 0.2)', width: 5.0 },   // Deep Blue
     ];
 
     const draw = () => {
@@ -82,10 +80,10 @@ function HeroWaveform() {
 
       /* Subtle glow layer — re-draw the primary wave with a blur for radiance */
       ctx.save();
-      ctx.filter = 'blur(8px)';
-      ctx.globalAlpha = 0.25;
+      ctx.filter = 'blur(16px)';
+      ctx.globalAlpha = 0.6;
       ctx.beginPath();
-      ctx.strokeStyle = '#FFFFFF';
+      ctx.strokeStyle = 'rgba(66, 133, 244, 0.4)';
       ctx.lineWidth = 4;
       const primary = layers[0];
       for (let x = 0; x <= W; x += 3) {
@@ -150,15 +148,15 @@ function HeroParticles() {
   const [items, setItems] = useState([]);
 
   useEffect(() => {
-    const COLORS = ['#0D47A1', '#0A3071', '#1A237E', '#0D47A1', '#1565C0'];
+    const COLORS = ['#4285F4', '#0F172A', '#64748B', '#1967D2', '#334155'];
     setItems(
-      Array.from({ length: 30 }, (_, i) => ({
+      Array.from({ length: 40 }, (_, i) => ({
         char: INDIC_CHARS[Math.floor(Math.random() * INDIC_CHARS.length)],
         left: `${5 + Math.random() * 90}%`,
-        delay: `${Math.random() * 14}s`,
-        duration: `${12 + Math.random() * 16}s`,
-        fontSize: `${16 + Math.random() * 24}px`,
-        opacity: 0.25 + Math.random() * 0.30,
+        delay: `${Math.random() * 10}s`,
+        duration: `${15 + Math.random() * 20}s`,
+        fontSize: `${12 + Math.random() * 16}px`,
+        opacity: 0.05 + Math.random() * 0.10,
         color: COLORS[i % 5],
       }))
     );
@@ -180,13 +178,26 @@ function HeroParticles() {
             color: p.color,
             animationDelay: p.delay,
             animationDuration: p.duration,
+            animationName: 'floatUp',
+            animationTimingFunction: 'linear',
+            animationIterationCount: 'infinite',
             opacity: 0,
+            '--target-opacity': p.opacity,
             userSelect: 'none',
           }}
         >
           {p.char}
         </span>
       ))}
+      <style jsx>{`
+        @keyframes floatUp {
+          0% { transform: translateY(20px); opacity: 0; }
+          10% { opacity: var(--target-opacity); }
+          40% { opacity: var(--target-opacity); }
+          60% { opacity: 0; }
+          100% { transform: translateY(-15vh); opacity: 0; }
+        }
+      `}</style>
     </div>
   );
 }
@@ -272,52 +283,59 @@ export function Hero() {
       </div>
 
       {/* Content */}
-      <div className="flex flex-col items-center gap-16 max-w-4xl mx-auto relative z-10">
-        <h1 className="headline-hero">
-          <span className="block text-white">Every voice in India,</span>
-          <span className="block text-gradient-accent">Heard.</span>
-        </h1>
+      <div className="flex flex-col items-center gap-12 max-w-5xl mx-auto relative z-10 w-full">
+        
+        <div className="text-center">
+          <span className="font-mono text-[10px] sm:text-xs tracking-[0.4em] text-[#64748B] uppercase font-bold mb-6 block">
+            Empowering India's
+          </span>
+          <h1 className="font-sans text-7xl sm:text-8xl md:text-9xl lg:text-[130px] font-black text-[#4285F4] tracking-tighter leading-[0.85]">
+            Linguistic<br />
+            Sovereignty.
+          </h1>
+        </div>
 
-        {/* Subheadline with animation class */}
-        <p className="hero-subheadline text-lg sm:text-xl text-white/80 font-medium max-w-2xl leading-relaxed font-body" style={{ textShadow: '0 0 20px rgba(0,0,0,0.8)' }}>
-          Project Vaani is one of the world's largest open datasets of Indian speech 
-          31,000+ hours across 109 languages, capturing how India truly speaks.
-        </p>
+        {/* Quote paragraph */}
+        <div className="mt-8 relative max-w-4xl px-4">
+          <p className="text-lg sm:text-2xl text-[#334155] italic font-medium leading-relaxed">
+            "Project Vaani is one of the largest datasets of Indian dialects ever to exist. Upon completion, it will contain more than 150,000 hours of audio across all districts in India."
+          </p>
+        </div>
 
-        {/* CTA buttons with animation class */}
-        <div className="hero-cta flex flex-wrap items-center justify-center gap-4 mt-2">
+        {/* Supporter logos */}
+        <div className="mt-12 w-full max-w-3xl mx-auto relative z-10">
+          <div className="flex flex-wrap items-center justify-center gap-10">
+            <Link href="https://www.iisc.ac.in/" target="_blank" className="opacity-70 hover:opacity-100 transition-all duration-300 hover:scale-110 transform">
+              <span className="inline-flex p-1">
+                <Image src={IIScLogo} alt="IISc" width={44} height={44} className="object-contain h-11 w-auto grayscale hover:grayscale-0" />
+              </span>
+            </Link>
+            <Link href="https://artpark.in/" target="_blank" className="opacity-70 hover:opacity-100 transition-all duration-300 hover:scale-110 transform">
+              <Image src={ArtparkLogo} alt="Artpark" width={150} height={40} className="object-contain h-10 w-auto grayscale hover:grayscale-0" />
+            </Link>
+            <Link href="https://cloud.google.com/" target="_blank" className="opacity-70 hover:opacity-100 transition-all duration-300 hover:scale-110 transform">
+              <Image src={GoogleLogo} alt="Google" width={100} height={34} className="object-contain h-9 w-auto grayscale hover:grayscale-0" />
+            </Link>
+            <Link href="https://bhashini.gov.in/" target="_blank" className="opacity-70 hover:opacity-100 transition-all duration-300 hover:scale-110 transform">
+              <Image src={BhasniLogo} alt="Bhashini" width={68} height={54} className="object-contain h-12 w-auto grayscale hover:grayscale-0" />
+            </Link>
+          </div>
+        </div>
+
+        {/* CTA buttons */}
+        <div className="flex flex-wrap items-center justify-center gap-4 mt-8">
           <Link
-            href="#Explore"
-            className={`btn-primary shadow-lg shadow-[#42A5F5]/20 hover:text-white ${!isIdle ? '' : 'cta-breathe'}`}
+            href="#Data"
+            className="text-sm font-bold text-white bg-[#4285F4] hover:bg-[#1967D2] px-8 py-3.5 rounded-full transition-colors shadow-lg shadow-[#4285F4]/30"
           >
             Explore the Data
           </Link>
           <Link
             href="https://huggingface.co/datasets/ARTPARK-IISc/VAANI"
             target="_blank"
-            className="btn-secondary"
+            className="text-sm font-bold text-[#4285F4] border border-[#4285F4] hover:bg-[#4285F4] hover:text-white px-8 py-3.5 rounded-full transition-colors"
           >
             Download Dataset
-          </Link>
-        </div>
-      </div>
-
-      {/* Supporter logos with animation class */}
-      <div className="hero-partners mt-20 w-full max-w-3xl mx-auto relative z-10">
-        <div className="flex flex-wrap items-center justify-center gap-10 transition-opacity duration-300">
-          <Link href="https://www.iisc.ac.in/" target="_blank" className="opacity-70 hover:opacity-100 transition-all duration-300 hover:scale-110 transform nav">
-            <span className="inline-flex p-1 rounded-md bg-white/80">
-              <Image src={IIScLogo} alt="IISc" width={44} height={44} className="object-contain h-11 w-auto" />
-            </span>
-          </Link>
-          <Link href="https://artpark.in/" target="_blank" className="opacity-70 hover:opacity-100 transition-all duration-300 hover:scale-110 transform nav">
-            <Image src={ArtparkLogo} alt="Artpark" width={150} height={40} className="object-contain h-10 w-auto" />
-          </Link>
-          <Link href="https://cloud.google.com/" target="_blank" className="opacity-70 hover:opacity-100 transition-all duration-300 hover:scale-110 transform nav">
-            <Image src={GoogleLogo} alt="Google" width={100} height={34} className="object-contain h-9 w-auto" />
-          </Link>
-          <Link href="https://bhashini.gov.in/" target="_blank" className="opacity-70 hover:opacity-100 transition-all duration-300 hover:scale-110 transform nav">
-            <Image src={BhasniLogo} alt="Bhashini" width={68} height={54} className="object-contain h-12 w-auto" />
           </Link>
         </div>
       </div>

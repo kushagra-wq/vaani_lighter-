@@ -9,10 +9,10 @@ import { ExploreData } from "../components/ExploreData";
 import { Team } from "../components/Team";
 import { Partners } from "../components/Partners";
 import { TestimonialsSection } from '../components/TestimonialsSection';
+import { EuphoniaSection } from '../components/EuphoniaSection';
 import ScrollReveal from '../components/ScrollReveal';
 import IndicTransition from '../components/IndicTransition';
 import SectionDivider from '../components/SectionDivider';
-import AIPlayground from '../components/AILab/AIPlayground';
 import { useState, useEffect } from "react";
 
 export default function Home({ data }) {
@@ -22,7 +22,7 @@ export default function Home({ data }) {
     setIsClient(true);
   }, []);
   return (
-    <div style={{ background: '#000000', minHeight: '100vh', color: '#FFFFFF' }}>
+    <div style={{ background: '#F8FAFC', minHeight: '100vh', color: '#0F172A' }}>
       {/* Global Vignette effect */}
       <div className="euphonia-vignette" />
 
@@ -34,13 +34,7 @@ export default function Home({ data }) {
         <Hero />
         <IndicTransition />
 
-        {/* AI Playground */}
-        <ScrollReveal variant="fadeUp" duration={1}>
-          <AIPlayground />
-        </ScrollReveal>
 
-        {/* AI Playground -> Stats */}
-        <SectionDivider variant="voiceflow" colorFrom="#000000" colorTo="#000000" height={80} />
 
         {/* Stats — smooth fade reveal */}
         <ScrollReveal variant="fadeUp" duration={1} delay={0.1}>
@@ -63,7 +57,15 @@ export default function Home({ data }) {
           <DownloadSection />
         </ScrollReveal>
 
-        {/* Download → Team */}
+        {/* Download → Euphonia */}
+        <SectionDivider variant="voiceflow" accent="#4285F4" height={100} />
+
+        {/* Euphonia — Speech Diversity */}
+        <ScrollReveal variant="fadeUp" duration={1}>
+          <EuphoniaSection />
+        </ScrollReveal>
+
+        {/* Euphonia → Team */}
         <SectionDivider variant="voiceflow" accent="#FBBC04" height={100} />
 
         {/* Team — deep parallax float */}
@@ -80,7 +82,7 @@ export default function Home({ data }) {
         </ScrollReveal>
 
         {/* Partners → BuiltWithVaani */}
-        <SectionDivider variant="dots" colorFrom="#FFFFFF" colorTo="#FFFFFF" height={80} />
+        <SectionDivider variant="dots" colorFrom="#E2E8F0" colorTo="#E2E8F0" height={80} />
 
         {/* BuiltWithVaani — case studies */}
         <ScrollReveal variant="fadeUp" duration={1}>

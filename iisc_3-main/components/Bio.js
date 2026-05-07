@@ -34,14 +34,14 @@ function BioCard({ item, index }) {
   return (
     <div
       ref={ref}
-      className="glass rounded-2xl overflow-hidden hover:bg-[#111111] transition-colors duration-300 group"
+      className="glass rounded-2xl overflow-hidden hover:bg-[#F8FAFC] transition-colors duration-300 group"
       style={{
         opacity: inView ? 1 : 0,
         transform: inView ? 'translateY(0)' : 'translateY(30px)',
         transition: `opacity 0.7s ease ${index * 120}ms, transform 0.7s ease ${index * 120}ms`,
-        background: '#0A0A0A',
-        border: '1px solid rgba(255, 255, 255, 0.08)',
-        boxShadow: '0 4px 20px rgba(0, 0, 0, 0.5)'
+        background: '#FFFFFF',
+        border: '1px solid rgba(15, 23, 42, 0.08)',
+        boxShadow: '0 4px 20px rgba(0, 0, 0, 0.05)'
       }}
     >
       <div className="flex flex-col items-center text-center p-8">
@@ -58,11 +58,11 @@ function BioCard({ item, index }) {
         </div>
 
         {/* Name & Title */}
-        <h3 className="text-xl font-bold text-white mb-1">{item.name}</h3>
+        <h3 className="text-xl font-bold text-[#0F172A] mb-1">{item.name}</h3>
         <p className="text-sm text-[#4285F4] font-medium mb-4">{item.title}</p>
 
         {/* Short bio */}
-        <p className="text-sm text-white/70 leading-relaxed max-w-xs">{item.bio}</p>
+        <p className="text-sm text-[#64748B] leading-relaxed max-w-xs">{item.bio}</p>
       </div>
     </div>
   );

@@ -34,10 +34,10 @@ export function ExploreData({ data }) {
             Data Explorer
           </span>
           <div className="max-w-3xl">
-            <h2 className="font-display text-4xl sm:text-5xl font-bold text-white tracking-tight leading-tight mb-5">
+            <h2 className="font-display text-4xl sm:text-5xl font-bold text-[#0F172A] tracking-tight leading-tight mb-5">
               Hear India <span className="text-gradient-accent">Speak</span>
             </h2>
-            <p className="text-white/70 text-lg leading-relaxed">
+            <p className="text-[#64748B] text-lg leading-relaxed">
               Explore the linguistic diversity of India in a click. Click on the states to explore their linguistic landscape a comprehensive overview of India's rich cultural tapestry.
             </p>
           </div>
@@ -72,10 +72,10 @@ export function ExploreData({ data }) {
             <span className="inline-flex items-center gap-2 font-mono text-sm tracking-widest uppercase text-[#4285F4] mb-4">
               Discoveries
             </span>
-            <h3 className="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight mb-4">
+            <h3 className="font-display text-3xl sm:text-4xl font-bold text-[#0F172A] tracking-tight mb-4">
               Languages You've Never Heard Of
             </h3>
-            <p className="text-white/70 max-w-2xl mx-auto leading-relaxed">
+            <p className="text-[#64748B] max-w-2xl mx-auto leading-relaxed">
               As we traveled district to district, we encountered languages that barely exist in any census.
             </p>
           </div>

@@ -52,7 +52,7 @@ export default function CodeSnippet() {
         <div className="absolute inset-0 pointer-events-none bg-gradient-to-tr from-[#4285F4]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
       </div>
       
-      <p className="mt-4 text-[12px] text-white/40 font-medium tracking-wide">
+      <p className="mt-4 text-[12px] text-[#64748B] font-medium tracking-wide">
         Instantly load 31,000+ hours of speech via Hugging Face Datasets
       </p>
 

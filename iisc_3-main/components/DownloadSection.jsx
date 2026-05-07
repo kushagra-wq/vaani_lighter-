@@ -43,7 +43,7 @@ export function DownloadSection() {
           className="text-center max-w-3xl mx-auto"
         >
           <h2
-            className="font-display text-4xl sm:text-5xl font-bold text-white tracking-tight leading-tight mb-6"
+            className="font-display text-4xl sm:text-5xl font-bold text-[#0F172A] tracking-tight leading-tight mb-6"
             style={{
               opacity: sectionInView ? 1 : 0,
               transform: sectionInView ? 'translateY(0)' : 'translateY(30px)',
@@ -53,7 +53,7 @@ export function DownloadSection() {
             Open Data. Open Possibilities.
           </h2>
           <p
-            className="text-white/70 text-lg leading-relaxed mb-10 max-w-2xl mx-auto"
+            className="text-[#64748B] text-lg leading-relaxed mb-10 max-w-2xl mx-auto"
             style={{
               opacity: sectionInView ? 1 : 0,
               transform: sectionInView ? 'translateY(0)' : 'translateY(24px)',
@@ -85,7 +85,7 @@ export function DownloadSection() {
               href="https://creativecommons.org/licenses/by/4.0/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-white/80 px-6 py-3 rounded-full border border-white/20 hover:border-white/40 hover:text-white transition-all"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[#334155] px-6 py-3 rounded-full border border-[rgba(15,23,42,0.2)] hover:border-[#0F172A] hover:text-[#0F172A] transition-all"
             >
               View License (CC-BY-4.0)
             </a>

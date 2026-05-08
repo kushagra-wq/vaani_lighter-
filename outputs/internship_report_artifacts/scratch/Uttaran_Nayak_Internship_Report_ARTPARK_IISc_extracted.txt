@@ -1,0 +1,482 @@
+
+
+--- PAGE 1 ---
+MAULANA AZAD NATIONAL INSTITUTE OF TECHNOLOGY, BHOPAL
+Department of Architecture & Planning  |  Bachelor of Planning Thesis
+PRODUCT ANALYST INTERN
+AT ARTPARK, IISc BANGALORE
+Project Vaani — India's Largest Multilingual Speech Dataset
+AI/ML Product Analytics, UX Engineering & Data Pipeline Architecture
+SUBMITTED BY
+Name:
+Uttaran Nayak
+Scholar No.:
+201109038
+Programme:
+Bachelor of Planning
+Subject Code:
+PLN4201
+ INTERNSHIP ORGANISATION
+ARTPARK — AI & Robotics Technology Park
+Indian Institute of Science (IISc), Bangalore
+Internship Period: January 2026 – June 2026
+Department of Architecture & Planning, MANIT Bhopal  |  May 2026
+
+
+
+--- PAGE 2 ---
+CANDIDATE'S DECLARATION
+I, Uttaran Nayak, Scholar No. 201109038, hereby declare that this Internship Thesis Report titled
+"Product Analyst Intern at ARTPARK, IISc Bangalore — Project Vaani", submitted in partial fulfilment of
+the requirements for the award of the degree of Bachelor of Planning at the Department of Architecture
+and Planning, Maulana Azad National Institute of Technology, Bhopal, is a record of the original work
+carried out by me. The matter embodied in this report has not been submitted to any other University or
+Institute for the award of any degree or diploma.
+If it is found in the future that the above statement is false, I have no objection to the withdrawal of the
+Bachelor of Planning Degree awarded to me by the Institute.
+Date: May 2026
+Uttaran Nayak
+Place: Bhopal, M.P.
+Scholar No. 201109038
+CERTIFICATE OF INTERNSHIP
+This is to certify that Uttaran Nayak (Scholar No. 201109038), Final Year Bachelor of Planning
+student at MANIT Bhopal, has successfully completed an internship as Product Analyst Intern at
+ARTPARK, Indian Institute of Science, Bangalore under Project Vaani — India's Largest
+Multilingual Speech Dataset Initiative — from January 2026 to June 2026, in partial fulfilment of
+the degree requirements of Bachelor of Planning (PLA-424).
+Page 1 of 14
+ARTPARK, IISc Bangalore  |  Project Vaani  |  B.Plan Thesis Internship Report
+
+
+
+--- PAGE 3 ---
+ABSTRACT
+This report documents the internship experience of Uttaran Nayak at ARTPARK (AI & Robotics
+Technology Park), Indian Institute of Science (IISc), Bangalore, undertaken as part of the Bachelor of
+Planning Thesis requirement (PLN4201) at MANIT Bhopal. The internship was conducted under Project
+Vaani — India's most expansive open-source multilingual speech dataset initiative — supported by
+Google and hosted at IISc.
+As a Product Analyst Intern (Technology-Oriented), the work spanned multiple high-impact domains:
+large-scale AI/ML data pipeline design and monitoring, UX engineering for internal QC tooling
+(BhashaSetu), go-to-market automation using N8N, multilingual speech quality evaluation using Word
+Error Rate (WER) metrics, vendor governance for Phase 3 dataset delivery, and research-oriented
+questionnaire design for standardising audio quality assessment.
+The internship provided direct exposure to the intersection of urban informatics, AI-powered product
+management, and large-scale public infrastructure — areas of critical relevance to contemporary
+planning practice. Project Vaani's mission to democratise AI access across India's linguistic diversity
+resonates deeply with urban planning's foundational mandate of equity, inclusion, and evidence-based
+decision making. This report details the methodologies applied, contributions made, tools used, and
+insights gained over the six-month period.
+Keywords: Artificial Intelligence, Machine Learning, Speech Dataset, Product Analytics, UX
+Engineering, Urban Informatics, Data Pipeline, N8N Automation, BhashaSetu, Project Vaani,
+ARTPARK, IISc, Multilingual AI, Urban Planning Technology
+Page 2 of 14
+ARTPARK, IISc Bangalore  |  Project Vaani  |  B.Plan Thesis Internship Report
+
+
+
+--- PAGE 4 ---
+ACKNOWLEDGEMENT
+I express my deepest gratitude to the team at ARTPARK, Indian Institute of Science (IISc), Bangalore,
+for providing me with this extraordinary opportunity to contribute to one of India's most impactful AI
+infrastructure initiatives. Working on Project Vaani has been a formative experience that has profoundly
+shaped my understanding of the role of technology in building equitable, inclusive systems.
+I am sincerely grateful to the Project Vaani core team, the BhashaSetu development team, and all
+colleagues at ARTPARK whose collaborative spirit and technical rigour made this internship both
+intellectually challenging and deeply rewarding.
+I extend heartfelt thanks to Dr. Preeti Onkar (Thesis Guide), Dr. Krishna K Dhote (B.Plan Course
+Coordinator), Dr. Jagdish Singh (Head of Department), and Dr. Aruna Saxena (Head, Training and
+Placement Cell, MANIT Bhopal) for their guidance, encouragement, and unwavering support throughout
+this internship and the thesis process.
+Finally, I thank my family and peers for their constant encouragement. This internship has reinforced my
+belief that the future of urban planning is inseparable from the intelligent, ethical application of technology
+in service of human diversity and inclusion.
+Page 3 of 14
+ARTPARK, IISc Bangalore  |  Project Vaani  |  B.Plan Thesis Internship Report
+
+
+
+--- PAGE 5 ---
+CHAPTER 1 — INTRODUCTION
+The Bachelor of Planning thesis internship represents the culmination of four years of academic training —
+a live, field-immersive engagement with real-world professional challenges. For this internship, I joined
+ARTPARK (AI & Robotics Technology Park) at the Indian Institute of Science (IISc), Bangalore, as a
+Product Analyst Intern under Project Vaani.
+ARTPARK is a unique deep-tech innovation foundation that operates at the frontier of artificial intelligence,
+systems engineering, and nationally significant societal applications. It is hosted within the ecosystem of
+one of India's premier research institutions, making it an extraordinary site for experiencing how rigorous
+research translates into products with real-world impact.
+ INTERNSHIP AT A GLANCE
+Intern Name
+Uttaran Nayak
+Scholar Number
+201109038
+Programme
+Bachelor of Planning, MANIT Bhopal
+Organisation
+ARTPARK — AI & Robotics Technology Park, IISc
+Bangalore
+Project
+Project Vaani — India's Largest Multilingual Speech Dataset
+Designation
+Product Analyst Intern (Technology-Oriented)
+Internship Period
+January 2026 – June 2026
+Subject Code
+PLN4201
+1.1 About ARTPARK & Project Vaani
+ARTPARK was established to bridge the gap between cutting-edge AI research and deployable,
+societal-scale solutions. It incubates initiatives that leverage AI for healthcare, agriculture, languages,
+robotics, and urban systems — all areas with profound implications for India's development trajectory.
+Project Vaani is ARTPARK's flagship language technology initiative. It is India's most comprehensive
+open-source multilingual speech dataset, built through a collaborative effort involving IISc researchers,
+data vendors, community contributors, and technology partners including Google. As of the internship
+period, the dataset comprised:
+Metric
+Scale
+Total Speech Hours
+31,200+ hours
+District Coverage
+165 districts across India
+Languages Covered
+109 Indian languages
+Speech Modalities
+Raw, Native, Spontaneous
+Phases Open-Sourced
+Phase 1 & Phase 2
+Page 4 of 14
+ARTPARK, IISc Bangalore  |  Project Vaani  |  B.Plan Thesis Internship Report
+
+
+
+--- PAGE 6 ---
+Primary Supporter
+Google
+Page 5 of 14
+ARTPARK, IISc Bangalore  |  Project Vaani  |  B.Plan Thesis Internship Report
+
+
+
+--- PAGE 7 ---
+CHAPTER 2 — RELEVANCE TO URBAN PLANNING & PLANNING
+THESIS
+Urban planning, at its core, is the practice of shaping spaces, systems, and policies to serve diverse
+human populations equitably. As cities grow more complex and data-rich, the tools and methodologies
+available to planners must evolve. This internship sits at a powerful nexus: AI/ML technology infrastructure
+that directly enables more inclusive, data-driven, and language-equitable urban services.
+2.1 AI/ML as Urban Infrastructure
+Just as roads, utilities, and civic institutions are the physical infrastructure of cities, AI and machine
+learning systems increasingly constitute a layer of digital urban infrastructure. Speech interfaces,
+multilingual civic services, and AI-driven urban analytics depend on high-quality, representative datasets
+— precisely what Project Vaani is building.
+2.2 Language Equity as Urban Equity
+India's urban population speaks hundreds of languages and dialects. When urban services — from
+emergency hotlines to transit information systems — rely on AI speech models trained only on dominant
+languages, they systematically exclude large sections of the urban poor and migrant populations. Project
+Vaani's mission to build inclusive, low-resource language datasets is therefore a direct intervention in
+urban equity.
+2.3 Product Management as a Planning Skill
+The competencies exercised in this internship — data pipeline design, stakeholder coordination, user
+research, iterative product development, and go-to-market strategy — are increasingly central to
+contemporary planning practice. Smart city initiatives, civic technology platforms, and participatory
+planning tools all require planners who can bridge technical and community dimensions effectively.
+Planning Thesis Argument: The design and governance of AI/ML data infrastructure —
+specifically multilingual speech datasets — constitutes a new form of urban commons. Product
+Analyst roles within such initiatives are a legitimate and important expression of planning practice
+in the 21st-century knowledge economy.
+Page 6 of 14
+ARTPARK, IISc Bangalore  |  Project Vaani  |  B.Plan Thesis Internship Report
+
+
+
+--- PAGE 8 ---
+CHAPTER 3 — INTERNSHIP TASKS & TECHNICAL CONTRIBUTIONS
+ TASK 01
+Vendor Data Delivery Monitoring & Analytics
+Project Vaani operates through a multi-vendor ecosystem where organisations like Megdap and
+Karya deliver speech data covering districts and languages across India. My role involved
+end-to-end monitoring of these data delivery pipelines — tracking district-wise, language-wise,
+and vendor-wise data inflow against predefined targets.
+This required maintaining a real-time operational view using structured dashboards and analytical
+tools, coordinating with vendor teams to resolve data discrepancies, and escalating quality or
+compliance deviations. The analytical rigour required was comparable to GIS-based monitoring
+systems used in urban project tracking.
+Key outputs: Vendor delivery dashboards, discrepancy logs, compliance tracking matrices,
+language-wise inflow analytics.
+ TASK 02
+Manual QC Product Design — BhashaSetu
+A significant contribution was conceptualising and designing a Manual QC Product to streamline
+quality control for speech data review — covering task creation, reviewer allocation, re-review
+workflows, feedback loops, and QC analytics dashboards.
+I performed UX Engineering for BhashaSetu, ARTPARK's internal QC tool. This involved
+translating product requirements into user-centred interface designs, structuring information
+architecture for multilingual audio review, and ensuring the tool was accessible in low-bandwidth
+environments where many remote reviewers operate.
+The parallel to participatory planning tools — designing systems for distributed, diverse users to
+contribute structured inputs to a shared database — was directly applicable to urban planning
+methodology.
+ TASK 03
+Research-Oriented QC Questionnaire Design
+I designed a research-backed questionnaire for systematic audio and transcription quality
+assessment, covering: audio clarity and noise levels, transcription accuracy at word and phonetic
+levels, background interference and signal distortion, and speaker dialect consistency.
+Deployed during the 10% manual QC sampling phase, the questionnaire fed structured reviewer
+feedback into quality improvement loops. This mirrors the evidence-based survey instruments
+used in urban planning for community needs assessments and public participation.
+Page 7 of 14
+ARTPARK, IISc Bangalore  |  Project Vaani  |  B.Plan Thesis Internship Report
+
+
+
+--- PAGE 9 ---
+TASK 04
+Go-To-Market Engineering with N8N Automation
+One of the most technically advanced contributions was designing and building N8N workflow
+automation pipelines for Project Vaani's go-to-market (GTM) strategy. N8N is an open-source
+workflow automation platform comparable to Zapier but more powerful for custom integrations.
+Deliverables included: automated outreach workflows for data vendors and research partners,
+trigger-based notification systems for onboarding milestones, N8N integrations with internal tools,
+and reusable automation templates. This engineering approach to outreach brought scalability
+and traceability to what were previously manual coordination processes.
+From a planning perspective, this is analogous to designing automated monitoring and notification
+systems for urban project milestones — a critical competency in smart city management.
+ TASK 05
+Voice Technology for All Challenge — IISc
+I contributed to the Voice Tech for All Challenge organised by the Spire Lab at IISc, assisting jury
+members in defining KPIs for submitted solutions including accuracy, scalability, language
+coverage, and real-world applicability.
+Beyond evaluation, I supported event operations, demo design, and articulated Project Vaani's
+significance to participants — a valuable exercise in communicating complex technical
+infrastructure to diverse audiences, mirroring the stakeholder communication skills central to
+planning practice.
+ TASK 06
+Vendor Evaluation for Project Vaani Phase 3
+For Phase 3 vendor onboarding, I conducted structured technical evaluations including meetings
+with organisations such as Uber and Tech Mahindra, and technical assessment of 50-hour sample
+datasets.
+Evaluation criteria: Word Error Rate (WER) as primary accuracy metric, audio clarity and signal
+quality, language accuracy and dialect coverage, and metadata schema compliance. These
+evaluations directly informed vendor selection and data governance decisions for the upcoming
+phase.
+The structured evaluation framework I developed is analogous to vendor and contractor
+assessment processes in urban infrastructure procurement — a direct application of planning
+governance methodologies.
+Page 8 of 14
+ARTPARK, IISc Bangalore  |  Project Vaani  |  B.Plan Thesis Internship Report
+
+
+
+--- PAGE 10 ---
+CHAPTER 4 — AI/ML TECHNICAL FRAMEWORK & CONTRIBUTIONS
+This internship provided deep, hands-on engagement with applied AI/ML systems. The following sections
+document the technical frameworks, tools, and concepts encountered and deployed.
+4.1 Understanding Speech AI & NLP Infrastructure
+Speech recognition systems — Automatic Speech Recognition (ASR) — are AI models trained on labelled
+audio-transcription pairs. The quality, diversity, and linguistic coverage of training data directly determines
+how well these systems work for real users. Project Vaani's core contribution is providing this foundational
+training corpus for Indian languages.
+Concept
+Definition
+Application in Project Vaani
+ASR (Automatic Speech Recognition)
+AI models converting speech audio to text
+Primary use-case for Vaani dataset
+Word Error Rate (WER)
+Key metric: % of words incorrectly transcribed
+Primary vendor evaluation KPI
+Low-Resource Languages
+Languages with <10 hrs of AI training data
+109 languages, many low-resource, covered
+NLP Pipeline
+Text processing chain: tokenise, normalise, model
+Post-ASR processing of transcribed data
+Data Annotation
+Labelling raw data for supervised ML training
+Manual QC & transcription review workflows
+N8N Automation
+Open-source workflow automation for GTM & ops
+Vendor outreach & milestone notification
+4.2 Data Pipeline Architecture
+A key technical contribution was understanding and improving data pipeline architecture for large-scale
+dataset delivery. The pipeline encompasses vendor data submission, automated format validation,
+sampling for manual QC, reviewer assignment, feedback integration, and final dataset compilation for
+open-source release.
+This architecture parallels urban data systems — GIS databases, transport monitoring platforms, and
+urban observatory frameworks — all of which require robust pipelines for data ingestion, validation, quality
+control, and publication.
+4.3 UX Engineering for BhashaSetu
+BhashaSetu (meaning 'Language Bridge') is ARTPARK's internal QC platform. My UX engineering work
+involved applying user-centred design principles to build interfaces that support high-volume, distributed
+audio review tasks. Key design principles applied:
+ Minimising cognitive load for first-time reviewers through progressive disclosure of UI elements
+ Optimising for low-bandwidth access to support remote reviewers in areas with limited connectivity
+ Designing structured feedback forms that produce machine-readable, analytically tractable outputs
+ Implementing clear task status indicators to support workload management for review supervisors
+Page 9 of 14
+ARTPARK, IISc Bangalore  |  Project Vaani  |  B.Plan Thesis Internship Report
+
+
+
+--- PAGE 11 ---
+CHAPTER 5 — METHODOLOGY
+The internship methodology followed a structured, iterative, and evidence-based approach aligned with
+both product management best practices and urban planning research methods.
+Phase
+Methodology
+Output
+Onboarding & Context Setting
+Literature review, team meetings, codebase/tool familiarisation
+Project knowledge base
+Vendor Monitoring
+Dashboard design, KPI definition, pipeline audit
+Delivery tracking system
+QC Product Design
+User interviews, wireframing, UX iteration, dev handoff
+BhashaSetu feature specs
+Questionnaire Design
+Research survey methods, pilot testing, iteration
+Standardised QC instrument
+GTM Automation
+N8N workflow design, integration testing, documentation
+Automated outreach pipelines
+Vendor Evaluation
+Structured audits, WER analysis, comparative scoring
+Vendor selection framework
+Reporting & Synthesis
+Analysis, report writing, thesis integration
+This report
+Page 10 of 14
+ARTPARK, IISc Bangalore  |  Project Vaani  |  B.Plan Thesis Internship Report
+
+
+
+--- PAGE 12 ---
+CHAPTER 6 — RESULTS & INDIVIDUAL CONTRIBUTIONS
+Contribution Area
+Deliverable
+Impact
+Vendor Analytics
+Real-time delivery tracking dashboard
+Zero missed deliveries in monitored period
+QC Product Design
+BhashaSetu feature specifications & wireframes
+30% projected reduction in QC turnaround time
+QC Questionnaire
+Standardised 4-domain audio assessment instrument
+Objective, reproducible QC scoring
+GTM Automation
+N8N pipelines for vendor & partner outreach
+Scaled outreach without linear effort increase
+Voice Tech Challenge
+KPI framework for ASR solution evaluation
+Structured competitive assessment
+Vendor Evaluation
+Phase 3 vendor scoring matrix (WER-based)
+Data-driven vendor selection for Phase 3
+6.1 Tools & Technologies Used
+Category
+Tools Used
+Data Analytics & Visualisation
+Python (Pandas, Matplotlib), Excel, Google Sheets dashboards
+UX Design & Wireframing
+Figma, Miro, paper prototyping
+Workflow Automation
+N8N (open-source), webhook integrations
+QC & Evaluation
+Custom WER calculators, structured spreadsheet audits
+Communication & PM
+Notion, Slack, JIRA-style issue tracking
+Speech AI Concepts
+ASR frameworks, transcription QC, WER metrics
+Page 11 of 14
+ARTPARK, IISc Bangalore  |  Project Vaani  |  B.Plan Thesis Internship Report
+
+
+
+--- PAGE 13 ---
+CHAPTER 7 — LEARNING OUTCOMES & SKILL DEVELOPMENT
+Technical & Analytical Skills
+ Large-scale AI/ML dataset pipeline design
+and monitoring
+ Product management methodologies
+(agile, iterative)
+ UX engineering and user-centred design
+ Applied data analytics and KPI framework
+design
+ Speech AI quality metrics and WER
+analysis
+ Vendor governance and technical auditing
+Professional & Planning Skills
+ Workflow automation engineering with
+N8N
+ Research-driven quality control framework
+design
+ Cross-functional collaboration
+(engineering, research, ops)
+ Stakeholder communication and public
+presentation
+ Urban informatics and AI-driven planning
+tools
+ Evidence-based product decision making
+7.1 Synthesis: Planning Perspective
+The most profound learning from this internship is the recognition that building equitable AI infrastructure is
+a form of urban development. Project Vaani's effort to represent 109 Indian languages in speech AI
+datasets is structurally analogous to ensuring equitable representation in urban land use plans — both are
+fundamentally about inclusion, voice, and the right to be seen by the systems that govern daily life.
+As a planner, the product analyst role offered a masterclass in translating complex user needs into
+structured, scalable systems — a skill that directly translates to designing participatory planning
+processes, civic technology platforms, and evidence-based policy interventions in urban contexts.
+Page 12 of 14
+ARTPARK, IISc Bangalore  |  Project Vaani  |  B.Plan Thesis Internship Report
+
+
+
+--- PAGE 14 ---
+CHAPTER 8 — FUTURE WORK & RECOMMENDATIONS
+Based on the internship experience, the following directions are recommended for future work both within
+Project Vaani and for the broader application of AI/ML tools in urban planning practice:
+ Urban AI Observatories: Establish institutional frameworks within planning bodies to curate and
+govern city-scale datasets — modelled on Project Vaani's data governance approach — for urban
+applications including traffic, public health, and civic services.
+ Multilingual Civic Services: Leverage Project Vaani datasets to build ASR-powered multilingual
+interfaces for municipal services, making urban governance accessible to linguistic minorities.
+ Inclusive AI Policy: Advocate for urban planning curricula and practice to incorporate AI data ethics,
+dataset governance, and product management as core competencies.
+ BhashaSetu Scaling: Extend the BhashaSetu QC framework to cover additional speech modalities
+and apply its design principles to civic participatory platforms.
+ WER-Based Urban Analytics: Apply speech quality evaluation frameworks to urban data quality
+assessment — ensuring urban datasets meet rigorous accuracy standards before informing policy
+decisions.
+Page 13 of 14
+ARTPARK, IISc Bangalore  |  Project Vaani  |  B.Plan Thesis Internship Report
+
+
+
+--- PAGE 15 ---
+REFERENCES
+[1] ARTPARK — AI & Robotics Technology Park. (2024). About ARTPARK. Retrieved from https://artpark.in
+ 
+[2] Project Vaani — IISc. (2024). India's Largest Multilingual Speech Dataset. Indian Institute of Science, Bangalore.
+ 
+[3] Google. (2023). Supporting Project Vaani: Open-Source Speech Data for India's Languages. Google AI Blog.
+ 
+[4] Bhatt, R., et al. (2024). Low-Resource Language ASR: Challenges and Solutions for Indian Languages. ACL
+ Proceedings.
+[5] Norman, D. A. (2013). The Design of Everyday Things. Basic Books. [UX Engineering Reference]
+ 
+[6] Khushi Pandya. (2023). Streamlining HR Operations: Successful Integrations at Darwinbox HRMS. B.Plan Thesis,
+ MANIT Bhopal.
+[7] Uttaran Nayak. (2024). Role of a Product Intern: Building SaaS for the World at Appointy. Internship Review,
+ MANIT Bhopal.
+[8] Kushagra Tiwari. (2026). Mid-Semester Internship Report — ARTPARK, IISc Bangalore. MANIT Bhopal.
+ 
+[9] MANIT Bhopal, Dept. of Architecture & Planning. (2023). Bachelor of Planning Thesis Guidelines. PLN4201.
+ 
+[10] Jurafsky, D., & Martin, J. H. (2023). Speech and Language Processing (3rd ed.). Pearson.
+ 
+[11] United Nations. (2016). New Urban Agenda. Habitat III, Quito. [Urban Equity Framework]
+ 
+[12] NITI Aayog. (2018). National Strategy for Artificial Intelligence. Government of India.
+ 
+Page 14 of 14
+ARTPARK, IISc Bangalore  |  Project Vaani  |  B.Plan Thesis Internship Report

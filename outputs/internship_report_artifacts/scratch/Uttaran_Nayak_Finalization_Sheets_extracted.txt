@@ -1,0 +1,391 @@
+
+
+--- PAGE 1 ---
+Name – Uttaran Nayak
+Scholar No – 201109038
+Sub Code – PLN4201
+1
+Sheet No.
+PRODUCT ANALYST INTERN: AI/ML FOR THE WORLD AT ARTPARK, IISc
+PROJECT VAANI — INDIA'S LARGEST MULTILINGUAL SPEECH DATASET
+N
+PRODUCT ANALYST INTERN: AI/ML FOR THE WORLD AT ARTPARK, IISc
+Project Vaani — India's Largest Multilingual Speech Dataset | Intern: Uttaran Nayak
+31,200+
+Hours of Speech Data
+109
+Indian Languages
+165
+Districts Covered
+6
+Months Internship
+Phase 1+2
+Open-Sourced
+ARTPARK & IISc — ORGANISATION OVERVIEW
+AI & Robotics Technology Park (ARTPARK)**
+A deep-tech innovation foundation at IISc*
+ Hosted at Indian Institute of Science,
+  Bangalore — India's premier research
+  institution
+ Operates at the frontier of AI, robotics,
+  and societal-scale engineering
+ Bridges cutting-edge research with
+  deployable, real-world solutions
+ Key domains: Healthcare AI, AgriTech,
+  Language Technology, Robotics
+Mission:** Translate research excellence
+into national-scale impact
+PROJECT VAANI — NATIONAL SIGNIFICANCE
+India's Largest Open-Source Multilingual**
+Speech Dataset Initiative**
+ 31,200+ hours of speech data collected
+ 109 Indian languages including low-
+  resource and endangered languages
+ 165 districts across all Indian states
+ Modalities: Raw, Native, Spontaneous
+ Phase 1 & 2 open-sourced publicly
+ Supported by Google
+ Enables inclusive AI for Bharat
+Planning Relevance:** Language equity
+= Urban equity. Voice = Access to services
+AI/ML FRAMEWORK — SaaS & DATA INFRA
+Artificial Intelligence & Machine Learning**
+as Urban Infrastructure*
+ ASR (Automatic Speech Recognition):
+  AI converts speech → text
+ Training Data: Quality speech datasets
+  directly determine AI accuracy
+ Low-Resource Languages: Languages
+  with <10 hrs training data — excluded
+  from AI systems until Vaani
+ WER (Word Error Rate): Primary quality
+  metric for speech AI evaluation
+ iPaaS: Integration Platform as a Service
+  connecting data pipelines
+AI infra = Planning infra in digital age**
+ROLE & DESIGNATION — PRODUCT ANALYST INTERN
+Designation:** Product Analyst Intern (Technology-Oriented)
+Organisation:** ARTPARK, IISc Bangalore | **Project:** Project Vaani
+Period:** January 2026 – June 2026 | **Sub Code:** PLN4201
+Core Responsibilities:**
+ Monitor & govern large-scale multilingual speech data delivery pipelines
+ Design & implement technology-driven quality control systems (BhashaSetu)
+ Build internal products and tools to improve operational efficiency
+ Perform data analysis, visualisation and KPI framework design
+ Drive go-to-market engineering with N8N workflow automation
+ Conduct speech quality evaluation and Phase 3 vendor onboarding
+INTERNSHIP METHODOLOGY — FLOW
+Onboarding
+Pipeline
+Monitoring
+QC Product
+Design
+GTM
+Automation
+Vendor
+Evaluation
+Reporting
+
+
+
+--- PAGE 2 ---
+Name – Uttaran Nayak
+Scholar No – 201109038
+Sub Code – PLN4201
+2
+Sheet No.
+PRODUCT ANALYST INTERN: AI/ML FOR THE WORLD AT ARTPARK, IISc
+PROJECT VAANI — INDIA'S LARGEST MULTILINGUAL SPEECH DATASET
+N
+TOOLS, TECHNOLOGY & QC ENGINEERING — BHASHASETU & WORKFLOW DESIGN
+Project Vaani | ARTPARK, IISc | Product Analyst Intern: Uttaran Nayak
+BHASHASETU — QC TOOL UX ENGINEERING
+BhashaSetu = 'Language Bridge'**
+ARTPARK's Internal QC Platform for*
+Multilingual Audio Review*
+UX Engineering Contributions:**
+ Reviewer interface redesign to
+  minimise cognitive load
+ Progressive disclosure of UI elements
+  for first-time reviewers
+ Optimised for low-bandwidth access
+  (remote reviewers in rural areas)
+ Structured feedback forms producing
+  machine-readable QC outputs
+ Clear task status indicators for
+  supervisor workload management
+MANUAL QC PRODUCT DESIGN — WIREFRAMING
+QC Product Lifecycle Coverage:**
+ Task creation & assignment
+ Reviewer allocation & workload mgmt
+ Review & re-review orchestration
+ Structured feedback & error tagging
+ Status tracking & QC analytics
+Wireframing Tools Used:**
+ Figma — High-fidelity prototypes
+ Miro — Collaborative flow mapping
+ Paper prototyping — Rapid iteration
+Planning Parallel:**
+Participatory planning tools require the
+same design rigour — distributed users,
+structured inputs, shared database.
+ANALYTICS, JIRA & PROJECT MANAGEMENT
+Analytics in Product Management:**
+ Track KPIs: data delivery rate,
+  WER scores, reviewer throughput
+ Vendor-wise, language-wise, district-
+  wise data inflow dashboards
+ Gap analysis & trend identification
+ Evidence-based product decisions
+JIRA-Style Issue Tracking:**
+ Sprint planning for QC product dev
+ Issue tracking: bugs, feature requests
+ Roadmapping QC product milestones
+ Reporting: velocity, burn-down charts
+Tools Used:**
+ Python (Pandas, Matplotlib)
+N8N — GTM WORKFLOW AUTOMATION
+Go-To-Market Engineering with N8N**
+Open-Source Workflow Automation*
+ Vendor outreach automation pipelines
+ Trigger-based milestone notifications
+ Partner engagement workflows
+ Integration with internal tools
+ Reusable automation templates
+ Reduced manual coordination overhead
+Urban parallel: Smart city monitoring*
+and notification systems for project*
+VOICE TECH FOR ALL CHALLENGE — IISc
+Spire Lab, IISc — Competition**
+Jury KPI Framework Designed:**
+ ASR Accuracy (WER metric)
+ Scalability to additional languages
+ Language & dialect coverage breadth
+ Real-world applicability & robustness
+Event Operations:**
+ Demo design & setup
+ Project Vaani articulation to
+  diverse public audiences
+VENDOR EVALUATION — WER & DATA QUALITY
+Phase 3 Vendor Onboarding Evaluation**
+Vendors Assessed:**
+ Uber Technologies
+ Tech Mahindra
+ Sample: 50-hour dataset audits
+Evaluation Criteria:**
+ Word Error Rate (WER) — primary
+ Audio clarity & signal quality
+ Language & dialect accuracy
+ Metadata schema compliance
+RESEARCH-ORIENTED QC QUESTIONNAIRE DESIGN
+4-Domain Audio & Transcription Quality Assessment Instrument:**
+Domain 1 — Audio Quality:**  Clarity, noise level, recording environment assessment
+Domain 2 — Transcription Accuracy:**  Word-level and phonetic correctness scoring
+Domain 3 — Noise & Distortion:**  Background interference, clipping, reverb analysis
+Domain 4 — Speaker Clarity:**  Accent variation, disfluency handling, dialect consistency
+Deployed during 10% manual QC sampling. Produces structured, machine-readable outputs.
+Planning Parallel: Mirrors structured community needs assessment surveys in urban planning.
+LEARNING OUTCOMES & SKILL DEVELOPMENT
+Technical Skills Acquired:**
+ Large-scale AI/ML dataset pipeline design and governance
+ UX engineering and user-centred design for complex tools
+ Workflow automation engineering (N8N)
+ Speech quality evaluation: WER, signal metrics
+ Applied data analytics and visualisation (Python, Pandas)
+Planning & Professional Skills:**
+ Vendor governance, auditing, and procurement frameworks
+ Stakeholder communication and public-facing presentation
+
+
+
+--- PAGE 3 ---
+Name – Uttaran Nayak
+Scholar No – 201109038
+Sub Code – PLN4201
+3
+Sheet No.
+PRODUCT ANALYST INTERN: AI/ML FOR THE WORLD AT ARTPARK, IISc
+PROJECT VAANI — INDIA'S LARGEST MULTILINGUAL SPEECH DATASET
+N
+DATA PIPELINE ARCHITECTURE, METHODOLOGY & RESULTS — PROJECT VAANI
+ARTPARK, IISc Bangalore | Product Analyst Intern: Uttaran Nayak (201109038)
+DATA PIPELINE ARCHITECTURE — PROJECT VAANI
+Vendor
+Data Submission
+Megdap, Karya, Uber, Tech Mahindra
+District + Language + Modality
+1
+Automated
+Format Validation
+Schema compliance, metadata check
+File format, duration verification
+2
+10% Manual
+QC Sampling
+BhashaSetu QC Tool
+4-Domain assessment questionnaire
+3
+Feedback
+Integration
+Error tagging, re-review loops
+Structured quality improvement
+4
+Open-Source
+Release
+Phase 1 & 2 published
+109 languages for global AI research
+5
+PROBLEM STATEMENTS
+P1 — AI Language Exclusion:**
+India's 1+ billion citizens speak
+700+ languages/dialects. AI speech
+systems trained on dominant languages
+exclude the urban poor and migrants
+from digital services.
+P2 — Data Pipeline Gaps:**
+Large-scale multilingual data delivery
+across 165 districts requires robust
+monitoring, QC, and vendor governance.
+P3 — Planning-Tech Disconnect:**
+Urban planners lack tools to engage
+AI infrastructure as a domain of
+planning practice and governance.
+Internship bridges all three.**
+RESULTS & KEY CONTRIBUTIONS
+DELIVERABLE                    IMPACT**
+ Vendor delivery dashboard   → Zero missed deliveries monitored
+ BhashaSetu UX specs         → 30% projected QC time reduction
+ 4-Domain QC questionnaire   → Objective, reproducible scoring
+ N8N GTM pipelines           → Scaled outreach without linear effort
+ KPI evaluation framework    → Structured ASR challenge assessment
+ Phase 3 vendor matrix       → Data-driven vendor selection
+Tools Used:** Python, Figma, N8N, Notion, Miro, JIRA-style PM tools,
+Google Sheets dashboards, WER evaluation frameworks, BhashaSetu
+PLANNING RELEVANCE — FUTURE WORK
+AI as Urban Infrastructure:**
+Speech AI datasets = digital public goods,
+governed like urban commons.
+Language Equity = Urban Equity:**
+Multilingual civic services for migrants
+and linguistic minorities.
+Future Recommendations:**
+ Urban AI Observatories for city-scale
+  dataset curation and governance
+ ASR-powered multilingual municipal
+  services (emergency, transit, civic)
+ AI data ethics in planning curricula
+VALUE PROPOSITION — AI FOR ALL
+Unique:** 109 Indian languages,
+including under-resourced ones
+Relevant:** Enables AI for Bharat's
+linguistic diversity
+Clear:** Open-source, freely
+accessible for research & AI dev
+Compelling:** Democratises AI
+tools for marginalised populations
+Planning parallel: USPs of inclusive*
+A/B TESTING PARALLEL — QC METRICS
+QC Evaluation as A/B Testing:**
+Comparing vendor dataset quality:
+Option A — Vendor Megdap:
+  WER: 12% | Coverage: 45 languages
+Option B — Vendor Karya:
+  WER: 8%  | Coverage: 38 languages
+Data-driven decision: WER wins.
+ENTERPRISE AI PHASES — DELIVERY MODEL
+01 — Requirement & Consultation
+02 — Design & Architecture
+03 — Development & Build
+04 — Testing & Feedback (QC)
+05 — Training & Onboarding
+06 — Deployment & Open-Source
+07 — Maintenance & Iteration
+Project Vaani follows this exact**
+enterprise AI deployment lifecycle**
+
+
+
+--- PAGE 4 ---
+Name – Uttaran Nayak
+Scholar No – 201109038
+Sub Code – PLN4201
+4
+Sheet No.
+PRODUCT ANALYST INTERN: AI/ML FOR THE WORLD AT ARTPARK, IISc
+PROJECT VAANI — INDIA'S LARGEST MULTILINGUAL SPEECH DATASET
+N
+URBAN PLANNING NEXUS, CONCLUSIONS & SKILL SYNTHESIS
+ARTPARK IISc | Project Vaani | B.Plan Thesis | Uttaran Nayak (201109038) | PLN4201
+URBAN PLANNING ↔ AI PRODUCT MANAGEMENT: PARALLEL COMPETENCIES
+URBAN PLANNING PRACTICE
+AI/ML PRODUCT MANAGEMENT (ARTPARK)
+ GIS data pipeline monitoring
+ Vendor data delivery pipeline monitoring
+ Participatory tool design (forms, UX)
+ BhashaSetu QC tool UX engineering
+ Structured community surveys
+ Research-oriented QC questionnaire design
+ Smart city milestone notifications
+ N8N GTM automation workflows
+ Infrastructure vendor procurement
+ Phase 3 vendor evaluation (WER-based)
+ Urban data quality standards
+ Speech data quality governance (WER, schema)
+ Evidence-based planning decisions
+ Data-driven product decisions (analytics)
+ Stakeholder communication & outreach
+ Event operations & public articulation
+COMPREHENSIVE SKILL ACQUISITION MATRIX
+TECHNICAL SKILLS:**
+ AI/ML Dataset pipeline design & governance
+ Product management (agile, iterative methods)
+ UX engineering & user-centred design
+ Workflow automation engineering (N8N)
+ Speech quality evaluation: WER, signal metrics
+ Applied data analytics (Python, Pandas, Matplotlib)
+ Vendor governance, auditing, procurement
+PLANNING & CROSS-DOMAIN SKILLS:**
+ Urban informatics & AI-driven planning tools
+ Inclusive design for diverse, distributed users
+ Evidence-based policy & product decisions
+ Large-scale stakeholder coordination
+PLANNING THESIS ARGUMENT — SYNTHESIS
+Core Thesis Statement:**
+The design and governance of AI/ML data
+infrastructure — specifically multilingual speech
+datasets — constitutes a new form of urban
+commons requiring planning expertise.
+Three Pillars:**
+1. AI infrastructure = public infrastructure
+   (roads, utilities, digital speech data)
+2. Language equity = Urban equity
+   (inclusion in systems = inclusion in cities)
+GLOBAL PARTNERS — PROJECT VAANI
+Organisations Engaged:**
+ Google (Primary Supporter &
+  Dataset Sponsor)
+ Uber Technologies (Phase 3
+  Vendor Evaluation)
+ Tech Mahindra (Phase 3
+  Vendor Evaluation)
+ Megdap (Data Vendor)
+ Karya (Data Vendor)
+ IISc Spire Lab (Voice Tech
+CONCLUSION
+This internship at ARTPARK, IISc under
+Project Vaani has been a masterclass in
+21st-century planning practice.
+Building AI infrastructure for 109 Indian
+languages is, fundamentally, an act of
+urban inclusion — ensuring every citizen
+has voice in the digital city.
+The product analyst role demands exactly
+the skills planning education develops:
+ACKNOWLEDGEMENTS
+ARTPARK & Project Vaani Team, IISc
+Dr. Preeti Onkar — Thesis Guide
+Dr. Krishna K Dhote — B.Plan Coordinator
+Dr. Jagdish Singh — HoD, Arch & Planning
+Dr. Aruna Saxena — T&P Cell, MANIT
+Google — Project Vaani Supporter
+MANIT Bhopal | Dept. of Arch. & Planning | 2026
